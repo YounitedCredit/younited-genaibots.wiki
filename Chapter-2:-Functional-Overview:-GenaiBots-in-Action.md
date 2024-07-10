@@ -37,15 +37,15 @@ GenaiBots currently offers a mature integration with Slack, showcasing its capab
 
 - **Multilingual Text Recognition**: GenaiBots can understand and process text in multiple languages, enabling global communication and breaking down language barriers.
 - **Advanced Text Recognition**: Beyond basic text understanding, GenaiBots can analyze and extract information from complex text structures, including:
-- **URLs**: The bot can extract URLs from text and perform actions like fetching website content, summarizing web pages, or retrieving specific information from a website.
-- **Slack Links**: GenaiBots can understand and follow links to other messages or files within Slack, retrieving relevant context from linked conversations.
-- **Code Blocks**: The bot can extract and analyze code blocks, enabling potential use cases like code review, debugging assistance, or code generation.
+  - **URLs**: The bot can extract URLs from text and perform actions like fetching website content, summarizing web pages, or retrieving specific information from a website.
+  - **Slack Links**: GenaiBots can understand and follow links to other messages or files within Slack, retrieving relevant context from linked conversations.
+  - **Code Blocks**: The bot can extract and analyze code blocks, enabling potential use cases like code review, debugging assistance, or code generation.
 - **Slack Formatting Utilization**: GenaiBots leverages Slack's rich text formatting capabilities to deliver messages that are clear, visually appealing, and engaging for users. It can use formatting elements like bold, italics, bullet points, and code blocks to highlight important information, structure responses effectively, and enhance the overall user experience.
 - **Thread Management**: Conversations in Slack often involve multiple threads, making it challenging to maintain context and follow specific topics. GenaiBots utilizes thread management to:
-- **Organize Discussions**: The bot can initiate new threads within a channel to focus on specific topics, preventing the main conversation from becoming cluttered and difficult to follow.
-- **Maintain Context**: GenaiBots tracks the context of each thread, ensuring that responses are relevant to the specific discussion and avoiding confusion.
-- **Multi-Party Conversation Handling**: GenaiBots can handle conversations involving multiple participants, ensuring that:
-- **All Users Are Addressed**: The bot can respond to individual users within a group conversation, maintaining clarity and directing responses appropriately.
+  - **Organize Discussions**: The bot can initiate new threads within a channel to focus on specific topics, preventing the main conversation from becoming cluttered and difficult to follow.
+  - **Maintain Context**: GenaiBots tracks the context of each thread, ensuring that responses are relevant to the specific discussion and avoiding confusion.
+  - **Multi-Party Conversation Handling**: GenaiBots can handle conversations involving multiple participants, ensuring that:
+  - **All Users Are Addressed**: The bot can respond to individual users within a group conversation, maintaining clarity and directing responses appropriately.
 - **Context is Maintained**: GenaiBots tracks the overall context of the conversation, taking into account previous messages from all participants to provide accurate and relevant responses.
 
 - **File Handling**: GenaiBots can process files shared by users, including:
@@ -57,8 +57,8 @@ GenaiBots currently offers a mature integration with Slack, showcasing its capab
   - **Create Text Files**: The bot can generate reports, summaries, code files, or any other text-based content based on user input and AI processing.
   - **Generate Images**: Using integrated AI image generation services, the bot can create images based on user descriptions or prompts.
 - **Link Reading Capability**: GenaiBots can understand and process links shared by users within a Slack conversation. This includes:
-- **Slack Links**: The bot can follow links to other messages or files within Slack, retrieving and analyzing their content to provide more context-aware responses.
-- **Web Links**: GenaiBots can fetch and analyze web pages linked by users, extracting relevant information to answer questions or provide insights.
+ - **Slack Links**: The bot can follow links to other messages or files within Slack, retrieving and analyzing their content to provide more context-aware responses.
+  - **Web Links**: GenaiBots can fetch and analyze web pages linked by users, extracting relevant information to answer questions or provide insights.
 - **Real-Time Cost Usage Tracking**: GenaiBots monitors the cost associated with using Generative AI services. This cost tracking includes:
 - **Token Consumption**: The bot tracks the number of tokens used for both user inputs (prompts) and AI outputs (responses), providing visibility into the token consumption for each interaction.
 - **Cost Calculation**: Based on the pricing of the integrated AI service, GenaiBots calculates the cost of each interaction, allowing developers to monitor expenses and optimize their usage.
@@ -74,26 +74,31 @@ GenaiBots currently offers a mature integration with Slack, showcasing its capab
   - **Processing Complete**: The bot has finished processing the request and has provided the output.
   - **Unhandled Exception**: An error has occurred in the code, and the bot is unable to process the request.
 
-[INSERT IMAGE: Example of Slack interaction with emoji feedback]
+![genaibots-slackinteractions](https://github.com/YounitedCredit/younited-genaibots/assets/3496647/af8c078b-f1cd-4411-a3cf-0abf14c69b9e)
 
 These dynamic interactions enhance the user experience by providing transparency into the bot's operations and keeping users informed about the progress of their requests.
 
 ### Example Use Cases:
 
 - **Level 1 Tech Support Automation**: Younited leverages GenaiBots to manage our entire Level 1 tech support workflow, including ticket handling, system monitoring, escalation procedures, and automated diagnostics, showcasing its ability to handle complex, real-world scenarios.
-Daily Report Generation: Users can simply share a link to a data source, like a spreadsheet or database, with the bot. GenaiBots will fetch the data, analyze it using integrated AI tools, and then automatically generate a concise daily report summarizing key trends and insights. This eliminates the manual effort of compiling and analyzing data, saving time and resources.
+![genaibots-slackdiscussion2](https://github.com/YounitedCredit/younited-genaibots/assets/3496647/6af3c4f0-dd9d-4feb-a486-5cf9f74aceca)
+
+- **Daily Report Generation**: Users can simply share a link to a data source, like a spreadsheet or database, with the bot. GenaiBots will fetch the data, analyze it using integrated AI tools, and then automatically generate a concise daily report summarizing key trends and insights. This eliminates the manual effort of compiling and analyzing data, saving time and resources.
 
 - **Vulnerability Report Analysis**: Security teams often receive lengthy vulnerability reports in PDF format. GenaiBots can process these reports, extract critical information like affected systems, severity levels, and recommended actions, and then present this information to the user in a clear and concise format. This simplifies the analysis process and allows security teams to focus on remediation efforts.
-Cyber Assistant: By integrating with a vector database containing cybersecurity knowledge and leveraging web search capabilities, GenaiBots can serve as a powerful cyber assistant. Users can ask questions about specific threats, vulnerabilities, or security best practices, and the bot will provide relevant answers from its knowledge base or the internet.
+
+- **Cyber Assistant**: By integrating with a vector database containing cybersecurity knowledge and leveraging web search capabilities, GenaiBots can serve as a powerful cyber assistant. Users can ask questions about specific threats, vulnerabilities, or security best practices, and the bot will provide relevant answers from its knowledge base or the internet.
 
 - **Document Analysis**: Users can upload documents to the bot, which will then analyze the content and provide insights. This could include:
 
-- **Summarization**: The bot can provide a concise summary of the document's key points.
-- **Question Answering**: Users can ask specific questions about the document, and the bot will extract and present the relevant information.
-- **Sentiment Analysis**: The bot can analyze the sentiment of the document, identifying positive, negative, or neutral tones.
+  - **Summarization**: The bot can provide a concise summary of the document's key points.
+  - **Question Answering**: Users can ask specific questions about the document, and the bot will extract and present the relevant information.
+  - **Sentiment Analysis**: The bot can analyze the sentiment of the document, identifying positive, negative, or neutral tones.
+
 - **Codebase Analysis**: Developers can leverage GenaiBots to perform automated code analysis. This could include:
   - **Code Review**: The bot can analyze code and identify potential issues, security vulnerabilities, or areas for improvement.
   - **Code Generation**: Based on user instructions, the bot can generate code snippets, saving developers time and effort.
+![genaibots-codeanalysis](https://github.com/YounitedCredit/younited-genaibots/assets/3496647/1b61355d-244e-48b2-8b6a-dcf9d920ee5c)
 
 - **Alerts Auto-Diagnostic**: When a system alert is triggered, GenaiBots can automatically analyze the alert message, cross-reference it with knowledge about known issues, and provide a preliminary diagnosis. This allows for faster identification of the problem and potential solutions, reducing downtime and improving system reliability.
 
@@ -141,7 +146,7 @@ The GenAI Interactions module is responsible for leveraging the capabilities of 
 - **Performing Vector Search**: For knowledge retrieval, the module can utilize vector search capabilities to find the most relevant information from a knowledge base based on the user's query.
 - **Handles AI Responses**: Once the AI model generates an output, this module:
   - **Formats the Response**: It formats the AI output into a platform-appropriate message format, including any necessary text formatting or attachments.
-  - **Tracks Costs**: It monitors the cost associated with each AI call, tracking token consumption and calculating expenses based on the pricing of the AI service used.
+- **Tracks Costs**: It monitors the cost associated with each AI call, tracking token consumption and calculating expenses based on the pricing of the AI service used.
 - **Provides a Flexible and Powerful Engine**: The GenAI Interactions module serves as the engine that drives the conversational agent's intelligence, enabling it to understand and respond to user requests in a natural and sophisticated manner.
 
 ### 2.3.4. Actions: Putting Intelligence into Action
@@ -159,8 +164,6 @@ The Actions module defines and executes the specific tasks that the bot can perf
   - **Extend Functionality**: Developers can create actions to perform specialized tasks not covered by default actions.
   - **Integrate with External Systems**: Actions can be used to connect with external services or databases, allowing the bot to retrieve information, update data, or trigger processes in other systems.
   - **Implement Complex Logic**: Custom actions can incorporate any level of complexity, enabling the bot to handle intricate tasks or workflows.
-
-[INSERT DIAGRAM: Visual representation of action types within GenaiBots]
 
 ### 2.4. Conclusion: A Framework Built for the Future of Conversational AI
 This detailed functional overview highlights the key components and capabilities of GenaiBots. Its modular design, focus on Generative AI, and support for multi-platform interactions make it a powerful and adaptable framework for building intelligent conversational agents.
