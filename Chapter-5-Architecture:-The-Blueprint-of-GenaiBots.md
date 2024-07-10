@@ -1,10 +1,10 @@
 GenaiBots' power and flexibility stem from its well-defined architecture, which seamlessly integrates various components to create intelligent and adaptable conversational agents. This page provides an overview of the architectural design, outlining the interactions between key modules and their roles in the framework.
 
+![genaibots-architecture2](https://github.com/YounitedCredit/younited-genaibots/assets/3496647/2aedc464-ae33-4cbd-b302-8227a5b1890e)
+
 ## 5.1 Architectural Overview
 
-[INSERT DIAGRAM: High-Level Architecture Diagram]
-
-The diagram should visually represent the following components and their interactions:
+![genaibots-architecture](https://github.com/YounitedCredit/younited-genaibots/assets/3496647/0df9f16c-902a-4df7-8196-20ed95603903)
 
 - **User Interface**: This represents the various platforms through which users interact with the bot, such as Slack, Teams, or custom applications using the Generic API.
 - **User Interactions Module**: This module receives and processes user inputs from the User Interface, extracting relevant information and routing it to the appropriate handlers.
@@ -82,8 +82,6 @@ The Actions Module defines and executes the specific tasks that the bot can perf
 - **Feedback Handling**: Categorizing and storing user feedback for future analysis and improvement.
 - **Subprompt Calling**: Accessing and utilizing additional prompts to refine the AI's responses or trigger specific actions.
 - **Custom Actions**: The framework allows developers to create and integrate custom actions, extending the bot's capabilities to handle specialized tasks. Custom actions are defined as Python classes and can interact with any part of the GenaiBots framework or external systems through APIs.
-
-[INSERT IMAGE: Example of a custom action implementation]
 
 By combining default actions and custom actions, developers can create complex and sophisticated workflows, enabling their conversational agents to perform a wide range of tasks beyond simple question-and-answer scenarios.
 
