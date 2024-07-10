@@ -13,11 +13,11 @@ The rise of Generative AI has ushered in a new era in conversational AI. These p
 
 - **Integrate Custom Logic and Workflows**: Developers can inject custom logic and workflows into the conversational flow, allowing the bot to perform tasks beyond the scope of basic Generative AI responses. This empowers the creation of truly tailored and specialized conversational agents.
 
-- **Facilitating Flexible Integration for Diverse Interactions**: The world of conversational AI is constantly evolving with new platforms and AI models emerging regularly. GenaiBots prioritizes adaptability and integration through its plugin-based architecture. This design allows for seamless integration with:
+**Facilitating Flexible Integration for Diverse Interactions**: The world of conversational AI is constantly evolving with new platforms and AI models emerging regularly. GenaiBots prioritizes adaptability and integration through its plugin-based architecture. This design allows for seamless integration with:
 
-**Multiple Messaging Platforms**: GenaiBots currently supports Slack (mature), Teams (alpha), and Generic REST APIs (alpha), enabling communication with users across different platforms. Future development will focus on supporting a wider array of messaging platforms, ensuring the framework remains relevant and adaptable as the conversational AI landscape evolves.
+- **Multiple Messaging Platforms**: GenaiBots currently supports Slack (mature), Teams (alpha), and Generic REST APIs (alpha), enabling communication with users across different platforms. Future development will focus on supporting a wider array of messaging platforms, ensuring the framework remains relevant and adaptable as the conversational AI landscape evolves.
 
-**Diverse Generative AI Services**: GenaiBots integrates with a wide range of Generative AI services, allowing developers to choose the best model for their specific needs. Currently supported services include:
+- **Diverse Generative AI Services**: GenaiBots integrates with a wide range of Generative AI services, allowing developers to choose the best model for their specific needs. Currently supported services include:
 - OpenAI, Mistral, Commandr, and Llama on Azure.
 - Gemini on GCP.
 - Local File-Based Vector Databases.
