@@ -150,9 +150,10 @@ The GenAI Interactions module is responsible for leveraging the capabilities of 
 
 - **Processes User Inputs Through Generative AI**: The GenAI Interactions module receives user inputs from the User Interactions module and feeds them to the selected Generative AI models. This might involve tasks like:
 
-- **Generating Text**: The module can use AI models to generate natural language responses to user queries, create summaries of information, translate text, or write different kinds of creative content.
-- **Creating Images**: The module can leverage AI image generation services to create images based on user descriptions or prompts.
-- **Performing Vector Search**: For knowledge retrieval, the module can utilize vector search capabilities to find the most relevant information from a knowledge base based on the user's query.
+  - **Generating Text**: The module can use AI models to generate natural language responses to user queries, create summaries of information, translate text, or write different kinds of creative content.
+  - **Creating Images**: The module can leverage AI image generation services to create images based on user descriptions or prompts.
+  - **Performing Vector Search**: For knowledge retrieval, the module can utilize vector search capabilities to find the most relevant information from a knowledge base based on the user's query.
+  - **Triggering Actions or Subprompts**: The GenaiBot is able to choose new sub-instructions or trigger custom actions based on the instructions and conversation context.
 - **Handles AI Responses**: Once the AI model generates an output, this module:
   - **Formats the Response**: It formats the AI output into a platform-appropriate message format, including any necessary text formatting or attachments.
 - **Tracks Costs**: It monitors the cost associated with each AI call, tracking token consumption and calculating expenses based on the pricing of the AI service used.
