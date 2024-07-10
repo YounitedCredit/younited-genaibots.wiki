@@ -5,7 +5,7 @@ Traditional chatbot frameworks often fall short in handling the dynamic and comp
 
 The rise of Generative AI has ushered in a new era in conversational AI. These powerful models can understand and generate natural language, create original content, and even reason through complex problems. However, integrating these advanced capabilities into real-world applications requires a robust and adaptable framework. This need fueled the development of GenaiBots, a framework designed to push the boundaries of conversational AI by:
 
-**Moving Beyond Proxy Frameworks**: Many existing solutions act as mere proxies, forwarding user inputs to AI models and returning their raw outputs. This approach lacks the sophistication to manage complex conversational flows, integrate custom logic, or adapt to diverse user needs. GenaiBots, on the other hand, offers a comprehensive framework that enables developers to:
+**Moving Beyond Proxy Frameworks**: Many existing solutions act as accelerators and proxies to core GenAI ecosystem, forwarding user inputs to AI models and returning their outputs. This approach lacks the sophistication to manage complex conversational flows, integrate custom logic, or adapt to diverse user needs. GenaiBots, on the other hand, offers a comprehensive framework that enables developers to:
 
 **Orchestrate Multi-Agent Systems**: GenaiBots allows for the creation of multi-agent systems, where different agents within the framework can collaborate to achieve complex tasks. This enables more nuanced and dynamic interactions, facilitating a higher level of intelligence and adaptability.
 
@@ -47,8 +47,8 @@ GenaiBots currently offers a mature integration with Slack, showcasing its capab
   - **Organize Discussions**: The bot can initiate new threads within a channel to focus on specific topics, preventing the main conversation from becoming cluttered and difficult to follow.
   - **Maintain Context**: GenaiBots tracks the context of each thread, ensuring that responses are relevant to the specific discussion and avoiding confusion.
   - **Multi-Party Conversation Handling**: GenaiBots can handle conversations involving multiple participants, ensuring that:
-  - **All Users Are Addressed**: The bot can respond to individual users within a group conversation, maintaining clarity and directing responses appropriately.
-- **Context is Maintained**: GenaiBots tracks the overall context of the conversation, taking into account previous messages from all participants to provide accurate and relevant responses.
+    - **All Users Are Addressed**: The bot can respond to individual users within a group conversation, maintaining clarity and directing responses appropriately.
+    - **Context is Maintained**: GenaiBots tracks the overall context of the conversation, taking into account previous messages from all participants to provide accurate and relevant responses.
 
 - **File Handling**: GenaiBots can process files shared by users, including:
   - **Text Files**: The bot can read and extract information from text files, enabling tasks like document analysis, code review, or data processing.
@@ -59,11 +59,11 @@ GenaiBots currently offers a mature integration with Slack, showcasing its capab
   - **Create Text Files**: The bot can generate reports, summaries, code files, or any other text-based content based on user input and AI processing.
   - **Generate Images**: Using integrated AI image generation services, the bot can create images based on user descriptions or prompts.
 - **Link Reading Capability**: GenaiBots can understand and process links shared by users within a Slack conversation. This includes:
- - **Slack Links**: The bot can follow links to other messages or files within Slack, retrieving and analyzing their content to provide more context-aware responses.
+  - **Slack Links**: The bot can follow links to other messages or files within Slack, retrieving and analyzing their content to provide more context-aware responses.
   - **Web Links**: GenaiBots can fetch and analyze web pages linked by users, extracting relevant information to answer questions or provide insights.
 - **Real-Time Cost Usage Tracking**: GenaiBots monitors the cost associated with using Generative AI services. This cost tracking includes:
-- **Token Consumption**: The bot tracks the number of tokens used for both user inputs (prompts) and AI outputs (responses), providing visibility into the token consumption for each interaction.
-- **Cost Calculation**: Based on the pricing of the integrated AI service, GenaiBots calculates the cost of each interaction, allowing developers to monitor expenses and optimize their usage.
+  - **Token Consumption**: The bot tracks the number of tokens used for both user inputs (prompts) and AI outputs (responses), providing visibility into the token consumption for each interaction.
+  - **Cost Calculation**: Based on the pricing of the integrated AI service, GenaiBots calculates the cost of each interaction, allowing developers to monitor expenses and optimize their usage.
 ![genaibots-cost2](https://github.com/YounitedCredit/younited-genaibots/assets/3496647/318fac5c-5572-4b9b-8e46-f14f0296ecc2)
 
 - **Dedicated "Mind" Channel**: GenaiBots can be configured to use a dedicated Slack channel as its "mind." This channel serves as a log of the bot's internal processes, including:
