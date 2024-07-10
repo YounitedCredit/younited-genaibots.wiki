@@ -1,6 +1,8 @@
 This chapter provides a deeper understanding of GenaiBots' functionalities and how it leverages Generative AI to create powerful, flexible, and adaptable conversational agents. We'll explore the motivation behind its development, delve into its core features, and break down the framework's conceptual components.
 
 ## 2.1. Motivation: Breaking Barriers in Conversational AI
+![hirobot](https://github.com/YounitedCredit/younited-genaibots/assets/3496647/b9c727c6-5d60-4b03-82ff-28ef3eb5cb67)
+
 Traditional chatbot frameworks often fall short in handling the dynamic and complex nature of real-world conversations. They rely heavily on predefined responses and decision trees, limiting their ability to adapt to unforeseen inputs or engage in meaningful dialogues. This rigidity restricts their ability to address user needs effectively and hinders the development of truly intelligent conversational agents.
 
 The rise of Generative AI has ushered in a new era in conversational AI. These powerful models can understand and generate natural language, create original content, and even reason through complex problems. However, integrating these advanced capabilities into real-world applications requires a robust and adaptable framework. This need fueled the development of GenaiBots, a framework designed to push the boundaries of conversational AI by:
