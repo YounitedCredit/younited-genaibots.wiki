@@ -62,6 +62,9 @@ GenaiBots currently offers a mature integration with Slack, showcasing its capab
 - **Real-Time Cost Usage Tracking**: GenaiBots monitors the cost associated with using Generative AI services. This cost tracking includes:
 - **Token Consumption**: The bot tracks the number of tokens used for both user inputs (prompts) and AI outputs (responses), providing visibility into the token consumption for each interaction.
 - **Cost Calculation**: Based on the pricing of the integrated AI service, GenaiBots calculates the cost of each interaction, allowing developers to monitor expenses and optimize their usage.
+![genaibots-cost2](https://github.com/YounitedCredit/younited-genaibots/assets/3496647/318fac5c-5572-4b9b-8e46-f14f0296ecc2)
+
+
 - **Dedicated "Mind" Channel**: GenaiBots can be configured to use a dedicated Slack channel as its "mind." This channel serves as a log of the bot's internal processes, including:
   - **Observations**: The bot can record its observations about user input, AI outputs, and the overall conversational flow, providing valuable insights for debugging and analysis.
   - **Thoughts**: The bot can document its reasoning process, including its interpretation of user intent and its plan for generating responses or taking actions.
