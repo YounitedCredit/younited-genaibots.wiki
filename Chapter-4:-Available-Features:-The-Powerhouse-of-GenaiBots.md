@@ -12,6 +12,7 @@ GenaiBots boasts a mature and feature-rich integration with Slack, one of the mo
   - **Emoji Reactions**: The bot can provide real-time feedback on its processing status through the use of emoji reactions, enhancing transparency and user understanding.
 
 - **Comprehensive File Handling**:
+![genaibots-slackdiscussion1](https://github.com/YounitedCredit/younited-genaibots/assets/3496647/ed309511-c975-4c7f-a05b-ed079f5b3946)
 
   - **File Upload and Analysis**: Users can upload a variety of file types (text, PDF, images, ZIP) to the bot, enabling functionalities like document analysis, image processing, and data extraction.
   - **File Generation and Sharing**: The bot can generate and share files with users, such as reports, summaries, images, or any other content relevant to the conversation.
@@ -20,7 +21,7 @@ GenaiBots boasts a mature and feature-rich integration with Slack, one of the mo
 
   - **Real-Time Cost Tracking**: The framework tracks token usage and calculates associated costs for each interaction, providing developers with visibility into their expenses and enabling them to optimize for cost-effectiveness.
 
-[INSERT IMAGE: Screenshot showcasing a typical Slack interaction with a GenaiBots-powered agent.]
+![genaibots-cost](https://github.com/YounitedCredit/younited-genaibots/assets/3496647/38711e59-e02e-4dc3-bf3a-49692c51350d)
 
 This mature integration with Slack makes GenaiBots an ideal choice for developers seeking to build conversational agents for team collaboration, internal workflows, or any other application that leverages Slack as a communication platform.
 
@@ -91,7 +92,7 @@ GenaiBots supports multimodal interactions, specifically focusing on the integra
 - **Generate Images**: GenaiBots can leverage AI image generation models to create images based on text prompts or descriptions provided by users.
 - **Incorporate Images into Responses**: The bot can include images in its responses, making interactions more engaging and informative.
 
-[INSERT IMAGE: Example of a bot response that includes an image generated based on a user's text prompt.]
+![genaibots-pictures](https://github.com/YounitedCredit/younited-genaibots/assets/3496647/4c332033-beec-4d47-b9e7-7f55b94c6009)
 
 This multimodal capability expands the possibilities for conversational AI applications, allowing for more natural and intuitive interactions with users.
 
