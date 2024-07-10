@@ -143,7 +143,7 @@ This section defines the plugins that handle data persistence and retrieval for 
 - **DIRECTORY**: The root directory for storing backend data.
 - **Container Names**: Specifies the subdirectories within the root directory where different data types will be stored.
 
-# 10.4.3. USER_INTERACTIONS: Communication with Users
+### 10.4.3. USER_INTERACTIONS: Communication with Users
 This section defines the plugins that handle communication with users across various platforms.
 ```yaml
   USER_INTERACTIONS:
