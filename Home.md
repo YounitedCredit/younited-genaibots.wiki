@@ -11,3 +11,5 @@ Welcome to the younited-genaibots wiki!
 [Chapter 5 : Architecture: The Blueprint of GenaiBots](https://github.com/YounitedCredit/younited-genaibots/wiki/Chapter-5-Architecture:-The-Blueprint-of-GenaiBots)
 
 [Chapter 6: Quick Start Guide: Your First GenaiBot on Slack](https://github.com/YounitedCredit/younited-genaibots/wiki/Chapter-6:-Quick-Start-Guide:-Your-First-GenaiBot-on-Slack)
+
+[Chapter 7 Tutorials: Setting Up and Extending GenaiBots](https://github.com/YounitedCredit/younited-genaibots/wiki/Chapter-7-Tutorials:-Setting-Up-and-Extending-GenaiBots)
