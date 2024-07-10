@@ -21,7 +21,7 @@ The Core Prompt serves as the foundational layer of instructions for the AI mode
 - **Contextualization**: The Core Prompt can provide guidelines for understanding the context of user requests, considering factors like the conversation history, the user's profile, or the platform of origin.
 - **Action Framework**: The Core Prompt introduces the concept of actions and their role in the framework, outlining the structure of action objects and their parameters. This ensures that the AI model understands how to generate actions that can be executed by GenaiBots.
 
-[INSERT IMAGE: Visualization of a sample Core Prompt]
+![genaibots-coreprompt](https://github.com/YounitedCredit/younited-genaibots/assets/3496647/92150bd7-dca2-4b57-a96c-6f732a8ac8cd)
 
 The Core Prompt remains functionally unchanged, providing a consistent foundation for all interactions, regardless of the specific use case or context.
 
@@ -38,8 +38,6 @@ The Main Prompt builds upon the Core Prompt, providing more specific instruction
 - **Prioritization of Actions**: The prompt can indicate which actions the bot should prioritize based on user input or context.
 - **Escalation Procedures**: For complex scenarios, the Main Prompt can guide the bot on when and how to escalate the conversation to a human agent.
 
-[INSERT IMAGE: Visualization of a sample Main Prompt]
-
 The Main Prompt can be customized for different use cases, allowing developers to create bots with specific expertise and tailor their behavior to specific tasks or domains.
 
 ### 3.1.3. Sub Prompts: Adding Contextual Instructions
@@ -50,8 +48,6 @@ Enhance Contextual Understanding: Sub Prompts add further layers of context-spec
 Trigger Specific Actions: Sub Prompts can be used to guide the AI model towards generating specific actions based on the current context. For example, a subprompt might be invoked when the user expresses a particular need or when the conversation reaches a certain stage in a workflow.
 
 Refine Responses: Sub Prompts can be used to refine the bot's responses, adding specific details, providing more elaborate explanations, or adjusting the language style based on the context.
-
-[INSERT IMAGE: Visualization of a sample Sub Prompt]
 
 The flexibility of Sub Prompts allows developers to create highly dynamic and context-aware conversational flows, guiding the AI model's behavior and responses based on the specific needs of each interaction.
 
@@ -69,7 +65,9 @@ GenaiBots features a categorized feedback system that allows for ongoing improve
 - **Improve Accuracy**: By analyzing feedback patterns, developers can identify recurring issues or areas where the bot frequently misunderstands user intent, enabling targeted improvements to the bot's logic and AI models.
 - **Enables Dynamic Prompt Adaptation**: In certain scenarios, GenaiBots can dynamically incorporate feedback into the prompts provided to the AI model. This allows the bot to adapt its responses and actions on-the-fly, incorporating user preferences or insights from previous interactions to improve the current conversation.
 
-[INSERT IMAGE: Visual representation of how feedback is processed and incorporated in GenaiBots]
+![genaibots-feedback1](https://github.com/YounitedCredit/younited-genaibots/assets/3496647/77b40af0-bcec-44b6-b906-b52e147fea3b)
+
+![genaibots-feedback2](https://github.com/YounitedCredit/younited-genaibots/assets/3496647/e94212ba-5ad0-4e7a-87c8-9a826aaffe33)
 
 The feedback system is a key element of GenaiBots' adaptability. It provides a mechanism for continuous learning and improvement, ensuring that the bot stays relevant, accurate, and responsive to user needs over time.
 
