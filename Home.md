@@ -17,3 +17,5 @@ Welcome to the younited-genaibots wiki! **_This wiki is in progress and will be 
 [Chapter 8: Actions: The Building Blocks of Conversational Workflows](https://github.com/YounitedCredit/younited-genaibots/wiki/Chapter-8:-Actions:-The-Building-Blocks-of-Conversational-Workflows)
 
 [Chapter 9 Plugin Guide: Extending the Power of GenaiBots](https://github.com/YounitedCredit/younited-genaibots/wiki/Chapter-9-Plugin-Guide:-Extending-the-Power-of-GenaiBots)
+
+[Chapter 10: Configuration Deep Dive: Mastering the config.yaml File](https://github.com/YounitedCredit/younited-genaibots/wiki/Chapter-N10:-Configuration-Deep-Dive:-Mastering-the-config.yaml-File)
