@@ -1,6 +1,8 @@
 ## 1.1. Overview
 The GenaiBots project is a powerful and flexible framework designed for automating and managing interactions across various digital platforms. It leverages advanced AI, specifically generative AI, and a sophisticated plugin system to enable the creation of complex operational flows and interaction models, catering to both businesses and developers. GenaiBots is built on Python using FastAPI, a modern and high-performance web framework, making it highly scalable and efficient for handling real-time interactions.
 
+![mindbot](https://github.com/YounitedCredit/younited-genaibots/assets/3496647/88b138a6-91ba-49d2-87b6-2e80c10d6e39)
+
 ## 1.2. The Core Philosophy
 The development of GenaiBots is guided by a set of core principles that underscore its strength and versatility:
 
