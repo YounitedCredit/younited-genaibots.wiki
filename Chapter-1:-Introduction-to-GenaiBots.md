@@ -8,15 +8,14 @@ The development of GenaiBots is guided by a set of core principles that undersco
 
 ### 1.2.1. Modularity and Extensibility: The Power of Plugins
 GenaiBots is architected around a plugin system, ensuring a high degree of modularity and extensibility. This approach enables developers to tailor the framework to their specific needs by adding, modifying, or removing plugins as required. The plugin system is categorized into distinct families:
-![genaibots-plugins](https://github.com/YounitedCredit/younited-genaibots/assets/3496647/05895c89-0824-466c-8ac4-38d74c2b8739)
 
-**Action Interactions**: Define specific actions triggered by the bot based on user input and AI analysis.
-- **Default Plugins**: Provide pre-built actions for common tasks like web search, image generation, and feedback processing.
-- **Custom Plugins**: Empower developers to create unique actions tailored to their specific use cases.
+![genaibots-plugins](https://github.com/YounitedCredit/younited-genaibots/assets/3496647/05895c89-0824-466c-8ac4-38d74c2b8739)
 
 **User Interactions**: Facilitate interaction with various platforms:
 - **Instant Messaging**: Plugins for connecting to platforms like Slack and Teams, allowing for seamless communication with users.
 - **Custom API**: Plugins for interacting with custom APIs, extending the reach of the bot to specific applications and services.
+
+**User Interactions Behaviors**: Define how the bot interacts with users on specific platforms, influencing the overall user experience.
 
 **GenAI Interactions**: Integrate with generative AI models for advanced capabilities:
 
@@ -24,8 +23,9 @@ GenaiBots is architected around a plugin system, ensuring a high degree of modul
 - **Image**: Plugins for generating and processing images using AI models, allowing for creative tasks such as image generation from text prompts.
 - **Vector Search**: Plugins for leveraging vector search capabilities, enabling the bot to access and retrieve information from large knowledge bases.
 
-**User Interactions Behaviors**: Define how the bot interacts with users on specific platforms, influencing the overall user experience.
-
+**Action Interactions**: Define specific actions triggered by the bot based on user input and AI analysis.
+- **Default Plugins**: Provide pre-built actions for common tasks like web search, image generation, and feedback processing.
+- **Custom Plugins**: Empower developers to create unique actions tailored to their specific use cases.
 
 **Backend**: Handles internal data processing, storage, and retrieval, offering flexibility in how data is managed within the system.
 
