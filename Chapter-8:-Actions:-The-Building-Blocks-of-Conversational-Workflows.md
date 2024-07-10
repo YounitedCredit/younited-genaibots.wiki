@@ -132,8 +132,7 @@ If the user asks for a multi-chapter explanation, use a UserInteraction action t
     }
   }
 }
-```json
-
+```
 ### 8.2.4. Feedback:
 
 **Purpose:** This action captures and stores user feedback, enabling continuous improvement and adaptation of the bot's responses and actions.
