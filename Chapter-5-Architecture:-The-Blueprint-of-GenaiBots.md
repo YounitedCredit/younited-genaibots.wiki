@@ -1,10 +1,10 @@
 GenaiBots' power and flexibility stem from its well-defined architecture, which seamlessly integrates various components to create intelligent and adaptable conversational agents. This page provides an overview of the architectural design, outlining the interactions between key modules and their roles in the framework.
 
-![genaibots-architecture2](https://github.com/YounitedCredit/younited-genaibots/assets/3496647/2aedc464-ae33-4cbd-b302-8227a5b1890e)
 
 ## 5.1 Architectural Overview
 
-![genaibots-architecture](https://github.com/YounitedCredit/younited-genaibots/assets/3496647/0df9f16c-902a-4df7-8196-20ed95603903)
+![genaibots-architecture2](https://github.com/YounitedCredit/younited-genaibots/assets/3496647/2aedc464-ae33-4cbd-b302-8227a5b1890e)
+
 
 - **User Interface**: This represents the various platforms through which users interact with the bot, such as Slack, Teams, or custom applications using the Generic API.
 - **User Interactions Module**: This module receives and processes user inputs from the User Interface, extracting relevant information and routing it to the appropriate handlers.
