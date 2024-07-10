@@ -3,6 +3,8 @@ This chapter explores the core mechanisms that drive GenaiBots' intelligence and
 ## 3.1. Prompt Structure: Guiding the AI's Thought Process
 GenaiBots employs a three-tiered prompt system to guide the behavior and responses of its integrated Generative AI models. This hierarchical structure ensures efficient token utilization, clear instructions, and a focused conversational flow.
 
+![genaibots-promptsystem](https://github.com/YounitedCredit/younited-genaibots/assets/3496647/5400f0b1-17e2-4741-b7a5-30ae90bf6f38)
+
 ### 3.1.1. Core Prompt: Defining the Foundation
 The Core Prompt serves as the foundational layer of instructions for the AI model, establishing the bot's overall functionality and the expected workflow for interactions. It outlines:
 
