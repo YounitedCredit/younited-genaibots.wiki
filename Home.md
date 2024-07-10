@@ -1,4 +1,4 @@
-Welcome to the younited-genaibots wiki!
+Welcome to the younited-genaibots wiki! **_This wiki is in progress and will be frequently updated._**
 
 [Chapter 1: Introduction to GenaiBots](https://github.com/YounitedCredit/younited-genaibots/wiki/Chapter-1:-Introduction-to-GenaiBots)
 
