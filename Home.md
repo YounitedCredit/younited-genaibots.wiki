@@ -14,4 +14,6 @@ Welcome to the younited-genaibots wiki! **_This wiki is in progress and will be 
 
 [Chapter 7: Tutorials: Setting Up and Extending GenaiBots](https://github.com/YounitedCredit/younited-genaibots/wiki/Chapter-7-Tutorials:-Setting-Up-and-Extending-GenaiBots)
 
-[Chapter 8: Plugin Guide: Extending the Power of GenaiBots](https://github.com/YounitedCredit/younited-genaibots/wiki/Chapter-8-Plugin-Guide:-Extending-the-Power-of-GenaiBots)
+CHAPTER 8 HERE
+
+[Chapter 9 Plugin Guide: Extending the Power of GenaiBots](https://github.com/YounitedCredit/younited-genaibots/wiki/Chapter-9-Plugin-Guide:-Extending-the-Power-of-GenaiBots)
