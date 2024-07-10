@@ -156,7 +156,7 @@ The GenAI Interactions module is responsible for leveraging the capabilities of 
   - **Triggering Actions or Subprompts**: The GenaiBot is able to choose new sub-instructions or trigger custom actions based on the instructions and conversation context.
 - **Handles AI Responses**: Once the AI model generates an output, this module:
   - **Formats the Response**: It formats the AI output into a platform-appropriate message format, including any necessary text formatting or attachments.
-- **Tracks Costs**: It monitors the cost associated with each AI call, tracking token consumption and calculating expenses based on the pricing of the AI service used.
+  - **Tracks Costs**: It monitors the cost associated with each AI call, tracking token consumption and calculating expenses based on the pricing of the AI service used.
 - **Provides a Flexible and Powerful Engine**: The GenAI Interactions module serves as the engine that drives the conversational agent's intelligence, enabling it to understand and respond to user requests in a natural and sophisticated manner.
 
 ### 2.3.4. Actions: Putting Intelligence into Action
