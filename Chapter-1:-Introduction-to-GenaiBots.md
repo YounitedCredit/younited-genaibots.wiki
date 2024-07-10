@@ -12,8 +12,6 @@ GenaiBots is architected around a plugin system, ensuring a high degree of modul
 - **Default Plugins**: Provide pre-built actions for common tasks like web search, image generation, and feedback processing.
 - **Custom Plugins**: Empower developers to create unique actions tailored to their specific use cases.
 
-**Backend**: Handles internal data processing, storage, and retrieval, offering flexibility in how data is managed within the system.
-
 **User Interactions**: Facilitate interaction with various platforms:
 - **Instant Messaging**: Plugins for connecting to platforms like Slack and Teams, allowing for seamless communication with users.
 - **Custom API**: Plugins for interacting with custom APIs, extending the reach of the bot to specific applications and services.
@@ -25,6 +23,9 @@ GenaiBots is architected around a plugin system, ensuring a high degree of modul
 - **Vector Search**: Plugins for leveraging vector search capabilities, enabling the bot to access and retrieve information from large knowledge bases.
 
 **User Interactions Behaviors**: Define how the bot interacts with users on specific platforms, influencing the overall user experience.
+
+
+**Backend**: Handles internal data processing, storage, and retrieval, offering flexibility in how data is managed within the system.
 
 This modular design allows developers to pick and choose the plugins they need, creating a tailored solution for their specific applications. This makes GenaiBots highly adaptable, ensuring its relevance as new technologies and platforms emerge.
 
