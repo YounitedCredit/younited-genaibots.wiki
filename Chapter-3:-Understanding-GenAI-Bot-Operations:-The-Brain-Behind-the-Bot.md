@@ -1,5 +1,7 @@
 This chapter explores the core mechanisms that drive GenaiBots' intelligence and adaptability. We'll delve into its unique prompt structure, designed for optimal token usage and clarity, and its dynamic feedback system, which enables continuous learning and refinement. This chapter will also shed light on how GenaiBots uses Large Language Models (LLMs) as uniform assistants, regardless of the specific implementation of functions or actions within them.
 
+![DALL·E-2024-07-10-14 59](https://github.com/YounitedCredit/younited-genaibots/assets/3496647/eca4ad69-24fb-4839-bbc4-943854c556cd)
+
 ## 3.1. Prompt Structure: Guiding the AI's Thought Process
 GenaiBots employs a three-tiered prompt system to guide the behavior and responses of its integrated Generative AI models. This hierarchical structure ensures efficient token utilization, clear instructions, and a focused conversational flow.
 
