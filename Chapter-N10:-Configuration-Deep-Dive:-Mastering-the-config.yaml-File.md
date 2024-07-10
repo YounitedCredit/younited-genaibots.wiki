@@ -216,7 +216,7 @@ This section defines the plugins that handle communication with users across var
 - **TEAMS_FEEDBACK_CHANNEL**: The channel ID where user feedback should be sent.
 - **TEAMS_FEEDBACK_BOT_USER_ID**: The user ID of your feedback bot for Teams.
 
-# 10.4.4. GENAI_INTERACTIONS: Generative AI Models
+### 10.4.4. GENAI_INTERACTIONS: Generative AI Models
 This section defines the plugins that integrate with Generative AI models for text generation, image generation, and vector search.
 ```yaml
   GENAI_INTERACTIONS:
