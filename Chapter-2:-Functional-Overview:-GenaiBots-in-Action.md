@@ -89,6 +89,7 @@ These dynamic interactions enhance the user experience by providing transparency
 ### Example Use Cases:
 
 - **Level 1 Tech Support Automation**: Younited leverages GenaiBots to manage our entire Level 1 tech support workflow, including ticket handling, system monitoring, escalation procedures, and automated diagnostics, showcasing its ability to handle complex, real-world scenarios.
+
 ![genaibots-slackdiscussion2](https://github.com/YounitedCredit/younited-genaibots/assets/3496647/6af3c4f0-dd9d-4feb-a486-5cf9f74aceca)
 
 - **Daily Report Generation**: Users can simply share a link to a data source, like a spreadsheet or database, with the bot. GenaiBots will fetch the data, analyze it using integrated AI tools, and then automatically generate a concise daily report summarizing key trends and insights. This eliminates the manual effort of compiling and analyzing data, saving time and resources.
