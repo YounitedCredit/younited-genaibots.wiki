@@ -7,3 +7,5 @@ Welcome to the younited-genaibots wiki!
 [Chapter 3: Understanding GenAI Bot Operations: The Brain Behind the Bot](https://github.com/YounitedCredit/younited-genaibots/wiki/Chapter-3:-Understanding-GenAI-Bot-Operations:-The-Brain-Behind-the-Bot)
 
 [Chapter 4: Available Features: The Powerhouse of GenaiBots](https://github.com/YounitedCredit/younited-genaibots/wiki/Chapter-4:-Available-Features:-The-Powerhouse-of-GenaiBots)
+
+[Chapter 5 : Architecture: The Blueprint of GenaiBots](https://github.com/YounitedCredit/younited-genaibots/wiki/Chapter-5-Architecture:-The-Blueprint-of-GenaiBots)
