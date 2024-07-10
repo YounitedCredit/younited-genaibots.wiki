@@ -27,6 +27,8 @@ GenaiBots' power and flexibility stem from its well-defined architecture, which 
   - The Configuration Manager provides configuration settings to all modules.
 
 # Main Modules: A Deep Dive
+![genaibots-codeanalysis](https://github.com/YounitedCredit/younited-genaibots/assets/3496647/28c6e9e5-e28f-471d-b2b0-24f0c73dc94c)
+
 
 ## 5.2 User Interactions Module: The Gateway to Conversation
 The User Interactions Module serves as the entry point for all user interactions. Its primary functions include:
