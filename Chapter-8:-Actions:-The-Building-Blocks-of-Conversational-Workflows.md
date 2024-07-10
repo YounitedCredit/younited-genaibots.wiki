@@ -318,7 +318,107 @@ Actions are triggered and executed by the **ActionInteractionsHandler** within t
 5. Calls the execute method: It calls the execute method of the action instance, passing the action parameters and relevant context from the conversation.
 6. The execute method of each action class contains the logic for performing the action.
 
-## 8.4. Conclusion: The Power of Actionable AI
+## 8.4 Extending GenaiBots with Custom Actions
+
+GenaiBots' true power lies not only in its default functionalities but also in its extensibility. Custom actions are the key to unlocking this potential, allowing developers to create unique behaviors and functionalities tailored to their specific use cases. This chapter focuses on building custom actions in GenaiBots, empowering you to create conversational agents that go beyond the pre-built capabilities.
+
+### 8.4.1 The Power of Custom Actions
+
+Custom actions allow you to extend GenaiBots' functionality in diverse ways:
+
+- Integrate with External Systems: You can create actions that interact with APIs, databases, or other external services. This enables your bot to retrieve information, update data, trigger processes, and seamlessly connect with the wider digital ecosystem.
+- Implement Complex Logic: Custom actions can encapsulate complex logic and decision-making processes. This allows you to create sophisticated workflows, automate multi-step tasks, and handle intricate conversational scenarios.
+- Tailor Bot Behavior: Custom actions give you fine-grained control over your bot's behavior. You can create actions that respond to specific user inputs, trigger specific events, or modify the flow of the conversation based on context.
+
+### 8.4.2 Invoking Custom Actions in Prompts
+
+Once you've defined your custom actions, you need to instruct the AI model on how to use them. This is done by incorporating instructions and examples into the bot's prompts (Core Prompt, Main Prompt, or Sub Prompts). You can simply invoke an action in the instruction by specifying "when this happens, invoke the action XXX with the following parameters ...."
+
+When generating responses, the AI model can then include action objects that specify the name of the custom action and its required parameters:
+
+CODE_START json { "Action": { "ActionName": "MyCustomAction", "Parameters": { "param1": "value1", "param2": "value2" } } } CODE_END
+
+GenaiBots' framework will then automatically load and execute the MyCustomAction, passing the provided parameters to its execute method.
+
+### 8.4.3 Dynamic Action Loading
+
+GenaiBots dynamically loads all available actions during startup, both from the default action families and any custom action families you define. This ensures that all actions are readily available for the AI model to use when generating responses. The framework scans the designated action directories and registers each action based on its class definition and configuration in config.yaml.
+
+## 8.5 Organizing Custom Actions
+
+There are three main approaches to organizing your custom actions within GenaiBots:
+
+- **Individual Custom Actions**: For single, independent actions, simply create a new Python file within an existing action direction the plugins/action_interactions/custom/PluginCategoryXXX directory.
+- **Custom Action Groups**: For a set of related actions, create a new folder (e.g., my_action_group) under plugins/action_interactions/custom, with an actions subdirectory and an __init__.py file in each. In the main Python file (e.g., my_action_group.py), create a class inheriting from ActionInteractionsPluginBase to load and register the actions from the actions subdirectory.
+
+**Custom Action Families**: You can also group related actions within an existing folder (like web_actions) in the custom directory. Create a subfolder (e.g., my_web_actions), add an __init__.py file, and create a Python file (e.g., my_web_actions.py) with a class inheriting from ActionInteractionsPluginBase to load the actions from its actions subdirectory.
+
+In all cases, ensure to register your custom action or action group in the config.yaml file under PLUGINS.ACTION_INTERACTIONS.CUSTOM.
+
+## 8.5 Custom Action Template
+
+Here's a template to guide you in creating custom actions, along with explanations of essential components and dispatchers:
+
+```python
+from core.action_interactions.action_base import ActionBase from core.user_interactions.incoming_notification_data_base import IncomingNotificationDataBase from core.action_interactions.action_input import ActionInput import copy
+
+class MyCustomAction(ActionBase): REQUIRED_PARAMETERS = ['param1', 'param2'] # Define required parameters
+
+def __init__(self, global_manager):
+    from core.global_manager import GlobalManager
+    self.global_manager: GlobalManager = global_manager
+    self.user_interactions_text_plugin = None
+    self.logger = self.global_manager.logger
+
+    # Dispatchers - These provide access to core functionalities:
+    self.instant_messaging_dispatcher = self.global_manager.user_interactions_instant_messaging_dispatcher 
+    self.genai_interactions_text_dispatcher = self.global_manager.genai_interactions_text_dispatcher
+    self.backend_internal_data_processing_dispatcher = self.global_manager.backend_internal_data_processing_dispatcher
+
+async def execute(self, action_input: ActionInput, event: IncomingNotificationDataBase):
+    # Access parameters
+    param1 = action_input.parameters.get('param1')
+    param2 = action_input.parameters.get('param2')
+
+    # Implement your custom logic here:
+
+    # Logging:
+    self.logger.info("Log message")
+
+    # Sending Messages to User (in current thread by default):
+    await self.instant_messaging_dispatcher.send_message(event=event, message="This is a message", message_type="text") 
+
+    # Sending to Internal Channel (Mind channel):
+    await self.instant_messaging_dispatcher.send_message(event=event, message="Internal message", message_type="text", is_internal=True)
+
+    # Sending a Comment (code-like block in Slack):
+    await self.instant_messaging_dispatcher.send_message(event=event, message="Comment message", message_type="comment") 
+
+    # Sending a Code Block:
+    await self.instant_messaging_dispatcher.send_message(event=event, message="Code block", message_type="codeblock", title="Code Block Title")
+
+    # Interacting with the LLM (GenAI):
+    event_copy = copy.deepcopy(event)
+    event_copy.text = "New data for the LLM: XXXXXX"
+    await self.genai_interactions_text_dispatcher.trigger_genai(event=event_copy) 
+```
+
+**Explanation:**
+
+- **REQUIRED_PARAMETERS:** Define the parameters your action expects. The AI will include these in the action object.
+- **Dispatchers**: These objects provide access to core GenaiBots functionalities:
+  - **instant_messaging_dispatcher**: Used for sending messages to the user or internal channels.
+  - **genai_interactions_text_dispatcher**: Used for sending data or requests to the language model.
+  - **backend_internal_data_processing_dispatcher**: Used to interact with the backend data storage.
+- execute Method: This method contains the core logic of your custom action. It receives the action_input (containing parameters) and the event object (representing the current interaction).
+- Message Types: When using send_message, specify the message_type to control how the message is displayed:
+  - **"text"**: Regular text message.
+  - **"comment"**: Displayed as a code-like block in Slack (orange color).
+  - **"codeblock"**: Displayed as a code block, can optionally have a title.
+
+By utilizing this template and understanding the available dispatchers, you can create custom actions that perform a wide range of tasks, interact with external systems, and enhance your conversational agent's capabilities significantly.
+
+## 8.6. Conclusion: The Power of Actionable AI
 This chapter has provided a deep dive into the world of actions within GenaiBots, highlighting their importance in driving the bot's intelligence and adaptability. By understanding the various default actions and the structure of action objects, you can leverage the framework's capabilities to build sophisticated conversational workflows. The ability to create custom actions further empowers you to tailor GenaiBots to address your specific needs, creating conversational agents that can perform a wide range of tasks, interact with external systems, and provide a seamless and engaging user experience.
 
 Remember, actions are the key to unlocking the true potential of GenaiBots. By carefully designing and implementing your actions, you can craft conversational experiences that are both intelligent and actionable.
