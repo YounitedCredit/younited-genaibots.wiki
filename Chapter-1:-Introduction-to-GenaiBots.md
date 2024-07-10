@@ -7,10 +7,11 @@ The GenaiBots project is a powerful and flexible framework designed for automati
 The development of GenaiBots is guided by a set of core principles that underscore its strength and versatility:
 
 ### 1.2.1. Modularity and Extensibility: The Power of Plugins
-GenaiBots is architected around a plugin system, ensuring a high degree of modularity and extensibility. This approach enables developers to tailor the framework to their specific needs by adding, modifying, or removing plugins as required. The plugin system is categorized into distinct families:
+GenaiBots is architected around a plugin system, ensuring a high degree of modularity and extensibility. This approach enables developers to tailor the framework to their specific needs by adding, modifying, or removing plugins as required.
 
 ![genaibots-plugins](https://github.com/YounitedCredit/younited-genaibots/assets/3496647/05895c89-0824-466c-8ac4-38d74c2b8739)
 
+The plugin system is categorized into distinct families:
 **User Interactions**: Facilitate interaction with various platforms:
 - **Instant Messaging**: Plugins for connecting to platforms like Slack and Teams, allowing for seamless communication with users.
 - **Custom API**: Plugins for interacting with custom APIs, extending the reach of the bot to specific applications and services.
