@@ -23,7 +23,8 @@ GenaiBots is architected around a plugin system, ensuring a high degree of modul
 - **Text**: Plugins for generating and processing text using AI models, including functionalities like text summarization, translation, and question answering.
 - **Image**: Plugins for generating and processing images using AI models, allowing for creative tasks such as image generation from text prompts.
 - **Vector Search**: Plugins for leveraging vector search capabilities, enabling the bot to access and retrieve information from large knowledge bases.
-- **User Interactions Behaviors**: Define how the bot interacts with users on specific platforms, influencing the overall user experience.
+
+**User Interactions Behaviors**: Define how the bot interacts with users on specific platforms, influencing the overall user experience.
 
 This modular design allows developers to pick and choose the plugins they need, creating a tailored solution for their specific applications. This makes GenaiBots highly adaptable, ensuring its relevance as new technologies and platforms emerge.
 
