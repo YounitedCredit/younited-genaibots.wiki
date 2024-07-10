@@ -1,6 +1,6 @@
 GenaiBots' plugin architecture is the key to its flexibility and adaptability. Plugins allow you to seamlessly extend the framework's functionality, connect with new platforms, integrate different AI models, and customize user interactions. This chapter provides a comprehensive guide to understanding, creating, and utilizing plugins in GenaiBots.
 
-## 8.1 Types of Plugins: Building Blocks of Versatility
+## 9.1 Types of Plugins: Building Blocks of Versatility
 GenaiBots categorizes plugins into distinct families, each with a specific role in the framework:
 
 ### **User Interactions Plugins:**
@@ -61,7 +61,7 @@ Examples:
 - **ImDefaultBehaviorPlugin**: Provides default interaction behaviors for instant messaging platforms.
 - **CaDefaultBehaviorPlugin**: Defines default behaviors for custom API interactions.
 
-## 8.2. Structure of a Plugin: The Blueprint
+## 9.2. Structure of a Plugin: The Blueprint
 Each plugin in GenaiBots follows a common structure, ensuring consistency and ease of integration.
 
 **1. Inheritance from a Base Class:**
@@ -99,10 +99,10 @@ Plugins can define their own configuration settings, typically loaded from the c
 - **Loading**: GenaiBots automatically loads the plugins defined in the config.yaml file. The PluginManager is responsible for importing the plugin modules and instantiating the plugin classes.
 - **Initialization**: After loading, each plugin's initialize method is called. This method is where you set up the plugin's internal state, connect to external services, and load any necessary resources.
 
-## 8.3. Concrete Examples: Custom Plugins
+## 9.3. Concrete Examples: Custom Plugins
 Here are examples of custom plugins demonstrating how to extend GenaiBots' functionality:
 
-### 8.3.1. Custom Action: Triggering an External API Call
+### 9.3.1. Custom Action: Triggering an External API Call
 ```python
 from core.action_interactions.action_base import ActionBase
 from core.user_interactions.incoming_notification_data_base import IncomingNotificationDataBase
@@ -168,7 +168,7 @@ this will result in the following action created by the LLM
 }
 ```
 
-### 8.4.3.2. Custom GenAI Client: Integrating a New Text Generation Model
+### 9.3.2. Custom GenAI Client: Integrating a New Text Generation Model
 ```python
 import asyncio
 
@@ -241,7 +241,7 @@ Prompt Adaptation:
 
 Adjust your prompts to align with the input requirements and output format of your new AI model.
 
-## 8.4. Conclusion: The Flexibility of Plugins
+## 9.4. Conclusion: The Flexibility of Plugins
 GenaiBots' plugin system allows for a high degree of customization and extensibility. You can create custom actions to perform specific tasks, integrate new GenAI models to leverage different AI capabilities, and even connect to new platforms to expand your bot's reach.
 
 The well-defined plugin interfaces and base classes provide a structured approach to plugin development, ensuring consistency and ease of integration. By leveraging the power of plugins, you can tailor GenaiBots to suit your unique needs and build conversational agents that are truly intelligent, adaptable, and versatile.
