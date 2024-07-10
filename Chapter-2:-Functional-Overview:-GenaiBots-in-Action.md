@@ -9,11 +9,11 @@ The rise of Generative AI has ushered in a new era in conversational AI. These p
 
 **Moving Beyond Proxy Frameworks**: Many existing solutions act as accelerators and proxies to core GenAI ecosystem, forwarding user inputs to AI models and returning their outputs. This approach lacks the sophistication to manage complex conversational flows, integrate custom logic, or adapt to diverse user needs. GenaiBots, on the other hand, offers a comprehensive framework that enables developers to:
 
-**Orchestrate Multi-Agent Systems**: GenaiBots allows for the creation of multi-agent systems, where different agents within the framework can collaborate to achieve complex tasks. This enables more nuanced and dynamic interactions, facilitating a higher level of intelligence and adaptability.
+- **Orchestrate Multi-Agent Systems**: GenaiBots allows for the creation of multi-agent systems, where different agents within the framework can collaborate to achieve complex tasks. This enables more nuanced and dynamic interactions, facilitating a higher level of intelligence and adaptability.
 
-**Integrate Custom Logic and Workflows**: Developers can inject custom logic and workflows into the conversational flow, allowing the bot to perform tasks beyond the scope of basic Generative AI responses. This empowers the creation of truly tailored and specialized conversational agents.
+- **Integrate Custom Logic and Workflows**: Developers can inject custom logic and workflows into the conversational flow, allowing the bot to perform tasks beyond the scope of basic Generative AI responses. This empowers the creation of truly tailored and specialized conversational agents.
 
-**Facilitating Flexible Integration for Diverse Interactions**: The world of conversational AI is constantly evolving with new platforms and AI models emerging regularly. GenaiBots prioritizes adaptability and integration through its plugin-based architecture. This design allows for seamless integration with:
+- **Facilitating Flexible Integration for Diverse Interactions**: The world of conversational AI is constantly evolving with new platforms and AI models emerging regularly. GenaiBots prioritizes adaptability and integration through its plugin-based architecture. This design allows for seamless integration with:
 
 **Multiple Messaging Platforms**: GenaiBots currently supports Slack (mature), Teams (alpha), and Generic REST APIs (alpha), enabling communication with users across different platforms. Future development will focus on supporting a wider array of messaging platforms, ensuring the framework remains relevant and adaptable as the conversational AI landscape evolves.
 
