@@ -6,6 +6,7 @@ The development of GenaiBots is guided by a set of core principles that undersco
 
 ### 1.2.1. Modularity and Extensibility: The Power of Plugins
 GenaiBots is architected around a plugin system, ensuring a high degree of modularity and extensibility. This approach enables developers to tailor the framework to their specific needs by adding, modifying, or removing plugins as required. The plugin system is categorized into distinct families:
+![genaibots-plugins](https://github.com/YounitedCredit/younited-genaibots/assets/3496647/05895c89-0824-466c-8ac4-38d74c2b8739)
 
 **Action Interactions**: Define specific actions triggered by the bot based on user input and AI analysis.
 - **Default Plugins**: Provide pre-built actions for common tasks like web search, image generation, and feedback processing.
