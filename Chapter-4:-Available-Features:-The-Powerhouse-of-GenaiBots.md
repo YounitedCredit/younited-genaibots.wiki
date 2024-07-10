@@ -11,9 +11,9 @@ GenaiBots boasts a mature and feature-rich integration with Slack, one of the mo
   - **Rich Text Formatting**: The bot can use Slack's formatting capabilities to highlight important information, improve readability, and create a more engaging user experience.
   - **Emoji Reactions**: The bot can provide real-time feedback on its processing status through the use of emoji reactions, enhancing transparency and user understanding.
 
-- **Comprehensive File Handling**:
 ![genaibots-slackdiscussion1](https://github.com/YounitedCredit/younited-genaibots/assets/3496647/ed309511-c975-4c7f-a05b-ed079f5b3946)
 
+- **Comprehensive File Handling**:
   - **File Upload and Analysis**: Users can upload a variety of file types (text, PDF, images, ZIP) to the bot, enabling functionalities like document analysis, image processing, and data extraction.
   - **File Generation and Sharing**: The bot can generate and share files with users, such as reports, summaries, images, or any other content relevant to the conversation.
 
