@@ -8,6 +8,10 @@ This chapter provides a step-by-step guide to get you up and running with a basi
 - B**asic Familiarity with Python, YAML, and Slack APIs**: While not strictly required, a basic understanding of these technologies will be helpful in navigating the setup process and customizing your bot.
 
 ## 6.2. Installation and Setup
+
+![genaibots-architecture](https://github.com/YounitedCredit/younited-genaibots/assets/3496647/4ff11256-71a0-4584-a3d0-38baf0032255)
+
+
 Clone the GenaiBots Repository:
 
 ```bash
