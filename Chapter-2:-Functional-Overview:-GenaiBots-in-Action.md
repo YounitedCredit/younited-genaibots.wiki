@@ -70,7 +70,9 @@ GenaiBots currently offers a mature integration with Slack, showcasing its capab
   - **Observations**: The bot can record its observations about user input, AI outputs, and the overall conversational flow, providing valuable insights for debugging and analysis.
   - **Thoughts**: The bot can document its reasoning process, including its interpretation of user intent and its plan for generating responses or taking actions.
   - **Actions**: The bot can log the actions it takes, both those triggered by AI outputs and those initiated by custom logic or user requests.
-  - **Dynamic Interactions**: GenaiBots uses Slack's reaction feature to provide users with real-time feedback on its processing status. It employs a set of emoji reactions to indicate stages like:
+![genaibots-mindchannel](https://github.com/YounitedCredit/younited-genaibots/assets/3496647/e940a7ff-5328-4032-8012-e3c25805bdf0)
+
+- **Dynamic Interactions**: GenaiBots uses Slack's reaction feature to provide users with real-time feedback on its processing status. It employs a set of emoji reactions to indicate stages like:
     - **Request Acknowledged**: The bot has received and understood the user's request and is processing it.
     - **Generating Response**: The bot is actively using Generative AI to generate a response.
     - **Awaiting Backend**: The bot is waiting for a response or data from an external system or backend process.
@@ -78,7 +80,7 @@ GenaiBots currently offers a mature integration with Slack, showcasing its capab
     - **Processing Complete**: The bot has finished processing the request and has provided the output.
     - **Unhandled Exception**: An error has occurred in the code, and the bot is unable to process the request.
 
-![genaibots-mindchannel](https://github.com/YounitedCredit/younited-genaibots/assets/3496647/e940a7ff-5328-4032-8012-e3c25805bdf0)
+![genaibots-slackinteractions](https://github.com/YounitedCredit/younited-genaibots/assets/3496647/2d14c693-06a7-47bf-97e4-a5bc3f7862d4)
 
 These dynamic interactions enhance the user experience by providing transparency into the bot's operations and keeping users informed about the progress of their requests.
 
