@@ -35,7 +35,7 @@ GenaiBots currently offers a mature integration with Slack, showcasing its capab
 
 ### **Core Slack Features**:
 
-![genaibots-slackinteractions](https://github.com/YounitedCredit/younited-genaibots/assets/3496647/af8c078b-f1cd-4411-a3cf-0abf14c69b9e)
+![genaibots-slackfeatures](https://github.com/YounitedCredit/younited-genaibots/assets/3496647/a6ab080d-298c-4aff-8138-47670423ffa9)
 
 - **Multilingual Text Recognition**: GenaiBots can understand and process text in multiple languages, enabling global communication and breaking down language barriers.
 - **Advanced Text Recognition**: Beyond basic text understanding, GenaiBots can analyze and extract information from complex text structures, including:
