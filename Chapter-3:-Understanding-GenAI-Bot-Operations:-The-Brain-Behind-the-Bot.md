@@ -15,10 +15,11 @@ The Core Prompt serves as the foundational layer of instructions for the AI mode
   - **Response Format**: The Core Prompt instructs the model on the expected format for its responses, whether JSON or YAML. It specifies the structure of the response, ensuring consistent and predictable output that can be easily parsed by the framework.
   - **Response Pattern**: GenaiBots encourages a specific response pattern, typically involving an "Observation," "Thought," "UserInteraction," and "Actions" sequence. This structured approach helps the AI model organize its responses and maintain a logical flow within conversations.
   - **Language Guidelines**: The Core Prompt may specify language preferences for different parts of the bot's response. For example, it might instruct the model to use English for actions and the user's language for direct communication, ensuring clarity and ease of understanding.
-  - **Input Processing Instructions**: The Core Prompt guides the model on how to interpret and process user input, including:
 
-- **Input Format Recognition**: It instructs the AI on how to recognize and extract relevant information from different input formats, such as text, files, and images.
-- **Contextualization**: The Core Prompt can provide guidelines for understanding the context of user requests, considering factors like the conversation history, the user's profile, or the platform of origin.
+- **Input Processing Instructions**: The Core Prompt guides the model on how to interpret and process user input, including:
+  - **Input Format Recognition**: It instructs the AI on how to recognize and extract relevant information from different input formats, such as text, files, and images.
+  - **Contextualization**: The Core Prompt can provide guidelines for understanding the context of user requests, considering factors like the conversation history, the user's profile, or the platform of origin.
+
 - **Action Framework**: The Core Prompt introduces the concept of actions and their role in the framework, outlining the structure of action objects and their parameters. This ensures that the AI model understands how to generate actions that can be executed by GenaiBots.
 
 ![genaibots-coreprompt](https://github.com/YounitedCredit/younited-genaibots/assets/3496647/92150bd7-dca2-4b57-a96c-6f732a8ac8cd)
