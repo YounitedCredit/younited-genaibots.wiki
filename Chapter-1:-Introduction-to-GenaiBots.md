@@ -41,7 +41,7 @@ The use of Generative AI often comes with associated costs, and GenaiBots recogn
 ## 1.3. Target Audience: Empowering Developers and Businesses
 GenaiBots is designed to cater to a diverse audience, empowering both developers and businesses to build and deploy intelligent conversational agents.
 
-**For Developers**: GenaiBots offers a robust and well-structured framework for building sophisticated conversational agents. Its modular design, clear plugin interfaces, and extensible architecture provide developers with the tools and flexibility they need to create innovative solutions.
+**For Developers and Tech Teams**: GenaiBots offers a robust and well-structured framework for building sophisticated conversational agents. Its modular design, clear plugin interfaces, and extensible architecture provide developers with the tools and flexibility they need to create innovative solutions.
 
 **For Businesses**: GenaiBots enables businesses to automate tasks, enhance customer interaction, and improve operational efficiency. The framework simplifies the development and deployment of AI-powered agents, allowing businesses to leverage the power of Generative AI without requiring extensive technical expertise.
 
