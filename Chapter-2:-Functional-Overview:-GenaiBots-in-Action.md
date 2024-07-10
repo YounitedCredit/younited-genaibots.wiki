@@ -35,6 +35,8 @@ GenaiBots currently offers a mature integration with Slack, showcasing its capab
 
 ### **Core Slack Features**:
 
+![genaibots-slackinteractions](https://github.com/YounitedCredit/younited-genaibots/assets/3496647/af8c078b-f1cd-4411-a3cf-0abf14c69b9e)
+
 - **Multilingual Text Recognition**: GenaiBots can understand and process text in multiple languages, enabling global communication and breaking down language barriers.
 - **Advanced Text Recognition**: Beyond basic text understanding, GenaiBots can analyze and extract information from complex text structures, including:
   - **URLs**: The bot can extract URLs from text and perform actions like fetching website content, summarizing web pages, or retrieving specific information from a website.
@@ -64,7 +66,6 @@ GenaiBots currently offers a mature integration with Slack, showcasing its capab
 - **Cost Calculation**: Based on the pricing of the integrated AI service, GenaiBots calculates the cost of each interaction, allowing developers to monitor expenses and optimize their usage.
 ![genaibots-cost2](https://github.com/YounitedCredit/younited-genaibots/assets/3496647/318fac5c-5572-4b9b-8e46-f14f0296ecc2)
 
-
 - **Dedicated "Mind" Channel**: GenaiBots can be configured to use a dedicated Slack channel as its "mind." This channel serves as a log of the bot's internal processes, including:
   - **Observations**: The bot can record its observations about user input, AI outputs, and the overall conversational flow, providing valuable insights for debugging and analysis.
   - **Thoughts**: The bot can document its reasoning process, including its interpretation of user intent and its plan for generating responses or taking actions.
@@ -77,7 +78,7 @@ GenaiBots currently offers a mature integration with Slack, showcasing its capab
   - **Processing Complete**: The bot has finished processing the request and has provided the output.
   - **Unhandled Exception**: An error has occurred in the code, and the bot is unable to process the request.
 
-![genaibots-slackinteractions](https://github.com/YounitedCredit/younited-genaibots/assets/3496647/af8c078b-f1cd-4411-a3cf-0abf14c69b9e)
+![genaibots-mindchannel](https://github.com/YounitedCredit/younited-genaibots/assets/3496647/e940a7ff-5328-4032-8012-e3c25805bdf0)
 
 These dynamic interactions enhance the user experience by providing transparency into the bot's operations and keeping users informed about the progress of their requests.
 
