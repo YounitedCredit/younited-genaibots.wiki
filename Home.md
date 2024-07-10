@@ -12,7 +12,7 @@ Welcome to the younited-genaibots wiki! **_This wiki is in progress and will be 
 
 [Chapter 6: Quick Start Guide: Your First GenaiBot on Slack](https://github.com/YounitedCredit/younited-genaibots/wiki/Chapter-6:-Quick-Start-Guide:-Your-First-GenaiBot-on-Slack)
 
-[Chapter 7: Tutorials: Setting Up and Extending GenaiBots](https://github.com/YounitedCredit/younited-genaibots/wiki/Chapter-7-Tutorials:-Setting-Up-and-Extending-GenaiBots)
+[Chapter 7 : General Instructions on Setting Up and Extending GenaiBots](https://github.com/YounitedCredit/younited-genaibots/wiki/Chapter-7-Tutorials:-Setting-Up-and-Extending-GenaiBots)
 
 [Chapter 8: Actions: The Building Blocks of Conversational Workflows](https://github.com/YounitedCredit/younited-genaibots/wiki/Chapter-8:-Actions:-The-Building-Blocks-of-Conversational-Workflows)
 
