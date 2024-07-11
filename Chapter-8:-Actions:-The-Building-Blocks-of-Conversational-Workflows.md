@@ -326,9 +326,9 @@ GenaiBots' true power lies not only in its default functionalities but also in i
 
 Custom actions allow you to extend GenaiBots' functionality in diverse ways:
 
-- Integrate with External Systems: You can create actions that interact with APIs, databases, or other external services. This enables your bot to retrieve information, update data, trigger processes, and seamlessly connect with the wider digital ecosystem.
-- Implement Complex Logic: Custom actions can encapsulate complex logic and decision-making processes. This allows you to create sophisticated workflows, automate multi-step tasks, and handle intricate conversational scenarios.
-- Tailor Bot Behavior: Custom actions give you fine-grained control over your bot's behavior. You can create actions that respond to specific user inputs, trigger specific events, or modify the flow of the conversation based on context.
+- **Integrate with External Systems**: You can create actions that interact with APIs, databases, or other external services. This enables your bot to retrieve information, update data, trigger processes, and seamlessly connect with the wider digital ecosystem.
+- **Implement Complex Logic**: Custom actions can encapsulate complex logic and decision-making processes. This allows you to create sophisticated workflows, automate multi-step tasks, and handle intricate conversational scenarios.
+- **Tailor Bot Behavior**: Custom actions give you fine-grained control over your bot's behavior. You can create actions that respond to specific user inputs, trigger specific events, or modify the flow of the conversation based on context.
 
 ### 8.4.2 Invoking Custom Actions in Prompts
 
