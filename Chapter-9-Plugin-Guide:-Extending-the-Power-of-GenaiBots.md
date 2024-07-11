@@ -13,7 +13,7 @@ GenaiBots categorizes plugins into distinct families, each with a specific role 
   - **Sending messages**: Delivering responses, asking questions, or providing feedback to users.
   - **Managing platform-specific interactions**: Handling threading, reactions, mentions, etc.
 
-Examples:
+**Examples:**
 - **SlackPlugin**: Handles interactions with Slack users.
 - **TeamsPlugin**: Manages communication with users on Microsoft Teams.
 - **GenericRestPlugin**: Provides a generic REST API for integration with custom applications.
@@ -45,7 +45,7 @@ Examples:
   - **Text**: Plugins for text-based AI models like GPT-3, GPT-4, or Llama, used for text generation, translation, summarization, etc.
   - **Image**: Plugins for image generation AI models like DALL-E, Stable Diffusion, or Midjourney.
   - **Vector Search**: Plugins for connecting to vector databases or embedding services for knowledge retrieval and RAG.
-Examples:
+**Examples:**
 - **AzureChatgptPlugin**: Integrates with Azure OpenAI's ChatGPT models.
 - **AzureDallePlugin**: Connects to Azure OpenAI's DALL-E model.
 - **OpenaiFileSearchPlugin**: Uses local files for vector search and RAG.
@@ -68,7 +68,7 @@ Each plugin in GenaiBots follows a common structure, ensuring consistency and ea
 
 All plugins inherit from a relevant abstract base class that defines the core functionalities and interface for that plugin type.
 
-[INSERT IMAGE: Diagram showing the inheritance hierarchy of plugin base classes.]
+![genaibots-baseclasses](https://github.com/YounitedCredit/younited-genaibots/assets/3496647/ce6aeba5-f439-4c4d-a727-ecef06fa24cc)
 
 For example:
 
