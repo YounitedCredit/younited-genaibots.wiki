@@ -90,13 +90,13 @@ This simple yet powerful mechanism allows developers to rapidly extend GenaiBots
 ## 3.4. Bot Response Structure: Uniformity and Actionable Outputs
 GenaiBots promotes a structured approach to bot responses, ensuring consistent and actionable outputs. This structure typically involves:
 
-Observation and Thought: The bot begins its response by sharing its observations about the user input and its thought process for determining the next steps. This provides transparency into the bot's reasoning, fostering trust with users.
+**Observation and Thought**: The bot begins its response by sharing its observations about the user input and its thought process for determining the next steps. This provides transparency into the bot's reasoning, fostering trust with users.
 
 **User Interaction**: The bot then engages in direct communication with the user, often using a UserInteraction action. This could involve providing feedback, asking clarifying questions, or delivering part of the requested information.
 
 **Actions**: The bot's response includes a series of actions encoded in JSON or YAML format. Each action object specifies the action's name and its parameters. These actions are executed by the GenaiBots framework, triggering specific functionalities based on the AI's understanding of the user's needs.
 
-[INSERT IMAGE: Example of a structured bot response in JSON format]
+![frameworkstructure](https://github.com/YounitedCredit/younited-genaibots/assets/3496647/85a512d4-4824-4bb1-9879-2fbb1ede6090)
 
 This structured approach allows for:
 
