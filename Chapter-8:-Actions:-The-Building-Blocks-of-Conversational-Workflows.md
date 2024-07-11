@@ -336,7 +336,9 @@ Once you've defined your custom actions, you need to instruct the AI model on ho
 
 When generating responses, the AI model can then include action objects that specify the name of the custom action and its required parameters:
 
-CODE_START json { "Action": { "ActionName": "MyCustomAction", "Parameters": { "param1": "value1", "param2": "value2" } } } CODE_END
+```json
+{ "Action": { "ActionName": "MyCustomAction", "Parameters": { "param1": "value1", "param2": "value2" } } }
+```
 
 GenaiBots' framework will then automatically load and execute the MyCustomAction, passing the provided parameters to its execute method.
 
