@@ -96,7 +96,7 @@ GenaiBots promotes a structured approach to bot responses, ensuring consistent a
 
 **Actions**: The bot's response includes a series of actions encoded in JSON or YAML format. Each action object specifies the action's name and its parameters. These actions are executed by the GenaiBots framework, triggering specific functionalities based on the AI's understanding of the user's needs.
 
-![frameworkstructure](https://github.com/YounitedCredit/younited-genaibots/assets/3496647/85a512d4-4824-4bb1-9879-2fbb1ede6090)
+![genaibots-output](https://github.com/YounitedCredit/younited-genaibots/assets/3496647/5017916d-3cb8-46a6-aaec-f675503fd9e9)
 
 This structured approach allows for:
 
