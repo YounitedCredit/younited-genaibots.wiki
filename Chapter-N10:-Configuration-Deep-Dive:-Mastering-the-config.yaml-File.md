@@ -202,7 +202,7 @@ This section defines the plugins that handle communication with users across var
 - **SLACK_API_URL**: The base URL for the Slack API.
 - **SLACK_AUTHORIZED_CHANNELS**: A comma-separated list of channel IDs where the bot is allowed to interact.
 - **SLACK_AUTHORIZED_APPS**: A comma-separated list of apps IDs where the bot is allowed to interact (it's for an application external).
-- **SLACK_AUTHORIZED_WEBHOOKS**: A comma-separated list of webhooks IDs where the bot is allowed to interact (necessary to add your bot id for this, go to the slack configuration in basic information, copy/paste app id).
+- **SLACK_AUTHORIZED_WEBHOOKS**: A comma-separated list of webhooks IDs where the bot is allowed to interact (slack - mandatory : add your bot id for this, go to the slack configuration in basic information, copy/paste app id).
 - **SLACK_FEEDBACK_CHANNEL**: The channel ID where user feedback should be sent.
 - **SLACK_FEEDBACK_BOT_ID**: The user ID of your feedback bot.
 - **MAX_MESSAGE_LENGTH**: The maximum length of a message before it is split into multiple messages.
