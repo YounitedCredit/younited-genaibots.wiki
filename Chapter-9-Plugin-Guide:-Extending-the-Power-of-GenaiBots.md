@@ -221,6 +221,8 @@ class MyactionCustom(ActionBase):
 
 ### 9.3.3. Interacting with Users or the Language Model
 
+**How to send a message to the user**
+
 To send a message using the dispatcher, use the following code snippet:
 
 ```python
@@ -262,7 +264,7 @@ Usage: Choose the message type based on the content and context of the message. 
 * **True:** Sends the message to the "mind" channel, an internal channel where the bot's thought process or internal actions are logged. This is useful for logging actions or thoughts that do not need to be visible to the end user.
 **Usage:** Use is_internal=True for internal logging and debugging, and is_internal=False when you want to communicate directly with the user.
 
-**To send a message to the Language Model (LLM):**
+**How to send a message to the Language Model (LLM):**
 
 ```python
 import copy
