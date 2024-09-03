@@ -325,8 +325,10 @@ This section defines the plugins that integrate with Generative AI models for te
 - **OPENAI_API_VERSION**: The API version to use for Azure OpenAI.
 - **AZURE_CHATGPT_MODEL_NAME**: The name of the Azure ChatGPT model to use (e.g., "gpt-35-turbo," "gpt-4").
 - **AZURE_CHATGPT_VISION_MODEL_NAME**: The name of the Azure ChatGPT model to use for multimodal processing (e.g., "gpt-4-vision").
-- **AZURE_MISTRAL**: This plugin integrates with Azure Mistral models.
+- **AZURE_CHATGPT_IS_ASSISTANT**: Set False by default, True if you use GPT Assistant feature. MODEL_NAME/VISION_MODEL are not used if assistant is set
+- **AZURE_CHATGPT_ASSISTANT_ID** : the ID of the GPT Assistant if used
 
+- **AZURE_MISTRAL**: This plugin integrates with Azure Mistral models.
 - **AZURE_MISTRAL_INPUT_TOKEN_PRICE, AZURE_MISTRAL_OUTPUT_TOKEN_PRICE**: Prices per 1000 tokens.
 - **AZURE_MISTRAL_KEY**: Your Azure Mistral API key.
 - **AZURE_MISTRAL_ENDPOINT**: The endpoint for your Azure Mistral deployment.
