@@ -100,146 +100,176 @@ Plugins can define their own configuration settings, typically loaded from the c
 - **Initialization**: After loading, each plugin's initialize method is called. This method is where you set up the plugin's internal state, connect to external services, and load any necessary resources.
 
 ## 9.3. Concrete Examples: Custom Plugins
-Here are examples of custom plugins demonstrating how to extend GenaiBots' functionality:
+### 9.3.1. Custom Action Group Creation
+This guide provides step-by-step instructions on creating a new custom action group and custom actions within PyCharm for Azure-based applications.
 
-### 9.3.1. Custom Action: Triggering an External API Call
+**Creating a New Custom Action Group**
+1. Create the Directory Structure:
+
+Under plugins/action_interactions/custom, create a new directory named after your custom action group (e.g., template_actiongroup).
+2.Add an empty __init__.py file to initialize the module.
+
+
+3. Create Subdirectories:
+
+Inside the template_actiongroup directory, create a subdirectory named actions and add another __init__.py file.
+4. Create the Custom Action Group File:
+![image](https://github.com/user-attachments/assets/37010757-7daf-4a2c-b4a1-fd7febe6fee9)
+Within the actions subdirectory, create a Python file with the same name as the custom directory (e.g., template_actiongroup.py).
+
+
+5. Adapt the Template:
+ 
+Adapt the provided template to match the name of the group:
+Convert the group name to CamelCase followed by the word 'Plugin' (e.g., TemplateActiongroupPlugin).
+In the plugin_name method, return the name of the group (e.g., 'template_actiongroup').
+
 ```python
-from core.action_interactions.action_base import ActionBase
-from core.user_interactions.incoming_notification_data_base import IncomingNotificationDataBase
-from core.action_interactions.action_input import ActionInput
-import requests
+from core.action_interactions.action_interactions_plugin_base import ActionInteractionsPluginBase
+from utils.logging.logger_loader import logging
+from pathlib import Path
 
-class CallExternalAPI(ActionBase):
-    REQUIRED_PARAMETERS = ['api_endpoint', 'data']  # Parameters expected by the action
-
-    def __init__(self, global_manager):
-        super().__init__(global_manager)
-        self.logger = self.global_manager.logger
-
-    async def execute(self, action_input: ActionInput, event: IncomingNotificationDataBase):
-        # Get parameters from the action input
-        api_endpoint = action_input.parameters.get('api_endpoint')
-        data = action_input.parameters.get('data')
-
-        # Log the action execution
-        self.logger.info(f"Calling external API: {api_endpoint} with data: {data}")
-
-        try:
-            # Make the API call
-            response = requests.post(api_endpoint, json=data)
-
-            # Handle the response
-            if response.status_code == 200:
-                self.logger.info("API call successful.")
-                # ... process the API response ...
-            else:
-                self.logger.error(f"API call failed with status code: {response.status_code}")
-                # ... handle API error ... 
-
-        except Exception as e:
-            self.logger.error(f"Error during API call: {e}")
-```
-config.yaml Registration:
-```yaml
-PLUGINS:
-  ACTION_INTERACTIONS:
-    CUSTOM:
-      CALL_EXTERNAL_API:
-        PLUGIN_NAME: "call_external_api"
-```
-Prompt Integration:
-
-In your prompt, instruct the AI to use this action, providing the necessary parameters:
-
-```bash
-"When the user ask your for melon, execute a CallExternalAPI action with the following parameters: "api_endpoint" "https://api.example.com/endpoint" and Data: "Melon"
-```
-this will result in the following action created by the LLM
-
-```json
-{
-    "Action": {
-        "ActionName": "CallExternalAPI",
-        "Parameters": {
-            "api_endpoint": "https://api.example.com/endpoint",
-            "data": {"key1": "value1", "key2": "value2"}
-        }
-    }
-}
-```
-
-### 9.3.2. Custom GenAI Client: Integrating a New Text Generation Model
-```python
-import asyncio
-
-from core.genai_interactions.genai_cost_base import GenAICostBase
-from core.genai_interactions.genai_interactions_text_plugin_base import GenAIInteractionsTextPluginBase
-from plugins import IncomingNotificationDataBase
-
-class MyNewTextModel(GenAIInteractionsTextPluginBase):
-    def __init__(self, global_manager):
-        super().__init__(global_manager)
-        self.logger = self.global_manager.logger
-        self.api_key = None
-        self.api_endpoint = None
-        self._genai_cost_base = None
-
+class TemplateActiongroupPlugin(ActionInteractionsPluginBase):
     def initialize(self):
-        self.api_key = self.global_manager.config_manager.get_config(['GENAI_INTERACTIONS', 'TEXT', 'MY_NEW_TEXT_MODEL', 'API_KEY'])
-        self.api_endpoint = self.global_manager.config_manager.get_config(['GENAI_INTERACTIONS', 'TEXT', 'MY_NEW_TEXT_MODEL', 'API_ENDPOINT'])
-        # ... set up your AI client using self.api_key and self.api_endpoint ...
-
-    async def generate_completion(self, messages, event_data: IncomingNotificationDataBase):
-        # Format the prompt for your AI model
-        # ...
-
-        try:
-            # Make the API call
-            response = await self.ai_client.generate_text(formatted_prompt)
-
-            # Extract response and token usage
-            completion_text = response['text']
-            total_tokens = response['usage']['total_tokens']
-            prompt_tokens = response['usage']['prompt_tokens']
-            completion_tokens = response['usage']['completion_tokens']
-
-            # Create cost tracking object
-            self.genai_cost_base = GenAICostBase(
-                total_tk=total_tokens,
-                prompt_tk=prompt_tokens,
-                completion_tk=completion_tokens,
-                input_token_price=0.01,  # Replace with your actual input token price
-                output_token_price=0.02  # Replace with your actual output token price
-            )
-
-            return completion_text, self.genai_cost_base
-
-        except Exception as e:
-            self.logger.error(f"Error in generate_completion: {e}")
-            raise
+        # Create a collection of available actions
+        base_directory = Path(__file__).parent
+        actions_path = base_directory / 'actions'
+        self.load_actions(str(actions_path))
+        self.plugin_name = self.__class__.__name__.replace("Plugin", "")
 
     @property
     def plugin_name(self):
-        return "my_new_text_model"
+        return "template_actiongroup"
 
     @plugin_name.setter
     def plugin_name(self, value):
         self._plugin_name = value
 ```
+5. Update the config.yaml:
+Update the config.yaml to reference the new action group using the YAML syntax conventions:
 
-config.yaml Registration:
 ```yaml
 PLUGINS:
-  GENAI_INTERACTIONS:
-    TEXT:
-      MY_NEW_TEXT_MODEL:
-        PLUGIN_NAME: "my_new_text_model"
-        API_KEY: "your_api_key"
-        API_ENDPOINT: "https://api.your-ai-service.com/v1"
+  ACTION_INTERACTIONS:
+    DEFAULT:
+      MAIN_ACTIONS:
+        PLUGIN_NAME: "main_actions"
+    CUSTOM:
+      IMAGES:
+        PLUGIN_NAME: "images"
+      VECTOR_SEARCH:
+        PLUGIN_NAME: "vector_search"
+      INCIDENT_MANAGEMENT:
+        PLUGIN_NAME: "incident_management"
+      AZURE:
+        PLUGIN_NAME: "azure"
+      SLACK_ACTIONS:
+        PLUGIN_NAME: "slack_actions"
+      TEMPLATE_ACTIONGROUP:
+        PLUGIN_NAME: "template_actiongroup"
 ```
-Prompt Adaptation:
+### 9.3.2. Creating a Custom Action
 
-Adjust your prompts to align with the input requirements and output format of your new AI model.
+1. Create a New Custom Action:
+
+Within the actions subdirectory, create a new Python file for your custom action.
+![image](https://github.com/user-attachments/assets/37091f4f-fadb-4353-9da3-dcb0ba65c148)
+
+2. Base Your Custom Action on the Provided Template:
+
+```python
+from core.action_interactions.action_base import ActionBase
+from core.user_interactions.incoming_notification_data_base import IncomingNotificationDataBase
+from core.action_interactions.action_input import ActionInput
+import copy
+
+class MyactionCustom(ActionBase):
+    def __init__(self, global_manager):
+        from core.global_manager import GlobalManager
+        self.global_manager : GlobalManager = global_manager
+        self.user_interactions_text_plugin = None
+        self.logger = self.global_manager.logger
+
+        # Dispatchers
+        self.instant_messaging_dispatcher = self.global_manager.user_interactions_instant_messaging_dispatcher
+        self.genai_interactions_text_dispatcher = self.global_manager.genai_interactions_text_dispatcher
+        self.backend_internal_data_processing_dispatcher = self.global_manager.backend_internal_data_processing_dispatcher
+
+    async def execute(self, action_input: ActionInput , event: IncomingNotificationDataBase):
+
+        # YOUR CODE HERE
+        # HOW TO LOG
+        self.logger.info("This is an info log")
+        # HOW TO SEND A MESSAGE TO THE USER, BY DEFAULT IS_INTERNAL is False and send the message to the user
+        await self.instant_messaging_dispatcher.send_message(event=event, message="This is a message", message_type="text")
+        # HOW TO SEND A MESSAGE TO THE INTERNAL CHANNEL
+        await self.instant_messaging_dispatcher.send_message(event=event, message="This is a message", message_type="text", is_internal=True)
+        
+        # YOU CAN SEND A MESSAGE AS A COMMENT IN THE THREAD FOR AUTOMATED RESPONSES FOR EXAMPLE
+        await self.instant_messaging_dispatcher.send_message(event=event, message="This is a message", message_type="comment")
+        
+        # YOU CAN ALSO SEND A TEXT BLOCK
+        await self.instant_messaging_dispatcher.send_message(event=event, message="This is a code block", message_type="codeblock", title="Code block title")
+        
+        # HERE IS AN EXAMPLE OF HOW TO USE THE GENAI DISPATCHER TO SEND A MESSAGE TO THE GENAI PLUGIN
+        event_copy = copy.deepcopy(event)
+        event_copy.text = "This is a message to the GenAI plugin"
+        await self.genai_interactions_text_dispatcher.trigger_genai(event=event_copy)
+```
+
+### 9.3.3. Interacting with Users or the Language Model
+
+To send a message using the dispatcher, use the following code snippet:
+```python
+self.instant_messaging_dispatcher.send_message(
+    event=event,
+    message=message,
+    message_type="comment",
+    is_internal=True
+)
+```
+**Parameters:**
+- **event:**
+
+**Purpose:** The event parameter is an object that contains metadata about the ongoing interaction. It includes information such as the user who triggered the event, the channel in which the interaction is occurring, and any additional context related to the conversation.
+Usage: This object is crucial for ensuring that the message is sent to the correct location and maintains the context of the conversation.
+
+- **message:**
+
+**Purpose: **The message parameter is a string that represents the content of the message you want to send.
+**Usage:** This is the actual text that will be delivered to the user or to the internal channel, depending on the is_internal setting.
+
+- **message_type:**
+
+Purpose: The message_type parameter defines how the message should be formatted or displayed. GenaiBots supports several types:
+* text: The default message type, which sends plain text.
+* comment: Displays the message in a comment-style block, often used for secondary or less prominent information.
+* codeblock: Renders the message as a block of code. This is particularly useful for sharing code snippets or formatted text.
+Usage: Choose the message type based on the content and context of the message. For example, use codeblock when sending a code snippet or structured text that needs clear formatting.
+
+- **title (optional):**
+
+**Purpose:** The title parameter is an optional string that provides a title for the codeblock message type.
+**Usage:** When using message_type="codeblock", you can specify a title to give a brief description or label for the code block. This title will be displayed above the code block to give users context.
+
+- **is_internal:**
+
+**Purpose: **The is_internal parameter is a boolean that determines where the message will be sent.
+* **False:** Sends the message to the current conversation thread with the user. This is the default setting and should be used for direct user communication.
+* **True:** Sends the message to the "mind" channel, an internal channel where the bot's thought process or internal actions are logged. This is useful for logging actions or thoughts that do not need to be visible to the end user.
+**Usage:** Use is_internal=True for internal logging and debugging, and is_internal=False when you want to communicate directly with the user.
+
+**To send a message to the Language Model (LLM):**
+
+```python
+import copy
+
+event_copy = copy.deepcopy(event)
+event_copy.text = "Hello LLM, here's some new data for you! XXXXXX"
+await self.genai_interactions_text_dispatcher.trigger_genai(event=event_copy)
+```
+
+Make a copy of the event object, replace the text with the result of a script or command, and invoke the trigger_genai of the genai_interactions_text_dispatcher.
 
 ## 9.4. Conclusion: The Flexibility of Plugins
 GenaiBots' plugin system allows for a high degree of customization and extensibility. You can create custom actions to perform specific tasks, integrate new GenAI models to leverage different AI capabilities, and even connect to new platforms to expand your bot's reach.
