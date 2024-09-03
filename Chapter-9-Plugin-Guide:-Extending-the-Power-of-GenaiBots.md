@@ -156,17 +156,7 @@ PLUGINS:
     DEFAULT:
       MAIN_ACTIONS:
         PLUGIN_NAME: "main_actions"
-    CUSTOM:
-      IMAGES:
-        PLUGIN_NAME: "images"
-      VECTOR_SEARCH:
-        PLUGIN_NAME: "vector_search"
-      INCIDENT_MANAGEMENT:
-        PLUGIN_NAME: "incident_management"
-      AZURE:
-        PLUGIN_NAME: "azure"
-      SLACK_ACTIONS:
-        PLUGIN_NAME: "slack_actions"
+    CUSTOM:      
       TEMPLATE_ACTIONGROUP:
         PLUGIN_NAME: "template_actiongroup"
 ```
