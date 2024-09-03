@@ -239,12 +239,12 @@ Usage: This object is crucial for ensuring that the message is sent to the corre
 
 - **message:**
 
-**Purpose: **The message parameter is a string that represents the content of the message you want to send.
+**Purpose:** The message parameter is a string that represents the content of the message you want to send.
 **Usage:** This is the actual text that will be delivered to the user or to the internal channel, depending on the is_internal setting.
 
 - **message_type:**
 
-Purpose: The message_type parameter defines how the message should be formatted or displayed. GenaiBots supports several types:
+**Purpose:** The message_type parameter defines how the message should be formatted or displayed. GenaiBots supports several types:
 * text: The default message type, which sends plain text.
 * comment: Displays the message in a comment-style block, often used for secondary or less prominent information.
 * codeblock: Renders the message as a block of code. This is particularly useful for sharing code snippets or formatted text.
@@ -257,7 +257,7 @@ Usage: Choose the message type based on the content and context of the message. 
 
 - **is_internal:**
 
-**Purpose: **The is_internal parameter is a boolean that determines where the message will be sent.
+**Purpose:** The is_internal parameter is a boolean that determines where the message will be sent.
 * **False:** Sends the message to the current conversation thread with the user. This is the default setting and should be used for direct user communication.
 * **True:** Sends the message to the "mind" channel, an internal channel where the bot's thought process or internal actions are logged. This is useful for logging actions or thoughts that do not need to be visible to the end user.
 **Usage:** Use is_internal=True for internal logging and debugging, and is_internal=False when you want to communicate directly with the user.
