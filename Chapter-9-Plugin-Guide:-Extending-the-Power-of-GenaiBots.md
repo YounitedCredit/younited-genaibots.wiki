@@ -173,6 +173,7 @@ PLUGINS:
 1. Create a New Custom Action:
 
 Within the actions subdirectory, create a new Python file for your custom action.
+
 ![image](https://github.com/user-attachments/assets/37091f4f-fadb-4353-9da3-dcb0ba65c148)
 
 2. Base Your Custom Action on the Provided Template:
@@ -220,6 +221,7 @@ class MyactionCustom(ActionBase):
 ### 9.3.3. Interacting with Users or the Language Model
 
 To send a message using the dispatcher, use the following code snippet:
+
 ```python
 self.instant_messaging_dispatcher.send_message(
     event=event,
