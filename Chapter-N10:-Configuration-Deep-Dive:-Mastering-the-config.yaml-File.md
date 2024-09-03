@@ -234,6 +234,8 @@ This section defines the plugins that integrate with Generative AI models for te
         OPENAI_API_VERSION: "2023-07-01-preview"
         AZURE_CHATGPT_MODEL_NAME: "$(AZURE_CHATGPT_MODEL_NAME)"
         AZURE_CHATGPT_VISION_MODEL_NAME: "$(AZURE_CHATGPT_VISION_MODEL_NAME)"
+        AZURE_CHATGPT_IS_ASSISTANT: False/True
+        AZURE_CHATGPT_ASSISTANT_ID : "$(AZURE_CHATGPT_ASSISTANT_ID)"
 
       AZURE_MISTRAL:
         PLUGIN_NAME: "azure_mistral"
