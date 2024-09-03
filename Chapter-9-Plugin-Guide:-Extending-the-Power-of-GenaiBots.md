@@ -107,15 +107,16 @@ This guide provides step-by-step instructions on creating a new custom action gr
 1. Create the Directory Structure:
 
 Under plugins/action_interactions/custom, create a new directory named after your custom action group (e.g., template_actiongroup).
-2.Add an empty __init__.py file to initialize the module.
 
+![image](https://github.com/user-attachments/assets/37010757-7daf-4a2c-b4a1-fd7febe6fee9)
+
+2.Add an empty __init__.py file to initialize the module.
 
 3. Create Subdirectories:
 
 Inside the template_actiongroup directory, create a subdirectory named actions and add another __init__.py file.
-4. Create the Custom Action Group File:
 
-![image](https://github.com/user-attachments/assets/37010757-7daf-4a2c-b4a1-fd7febe6fee9)
+4. Create the Custom Action Group File:
 
 Within the actions subdirectory, create a Python file with the same name as the custom directory (e.g., template_actiongroup.py).
 
