@@ -140,6 +140,53 @@ Note:
 - **Quick Start Simplification**: For this quick start, you can directly replace the placeholder values in config.yaml with your actual settings.
 - **Detailed Explanation**: A complete explanation of each configuration parameter is available in the [Configuration] chapter.
 
+### 6.3.4 Using Environment Variables and .env Configuration
+In GenaiBots, certain configuration values are dynamic and should be securely managed through environment variables. These are indicated in the config.yaml file by the $(VARIABLE_NAME) notation. The bot will read these variables from the environment in which it's running, or you can define them in a .env file.
+
+Creating a .env File
+A .env file allows you to define environment variables locally. This file is automatically loaded by the framework at runtime and is a convenient way to manage configuration variables. To get started:
+
+In your project directory, create a .env file.
+Populate it with the necessary environment variables.
+GenaiBots provides a template .env file in the /templates/config directory. You can use this template to quickly set up your environment configuration:
+Here is the default structure of the .env template:
+```ini
+# ====================================================
+# BOT CONFIGURATION
+# ====================================================
+LOG_DEBUG_LEVEL="info"
+LOAD_ACTIONS_FROM_BACKEND=False
+
+# PROMPT CONFIGURATION
+PROMPTS_FOLDER="prompts"
+CORE_PROMPT="core_prompt"
+MAIN_PROMPT="main_prompt"
+SUBPROMPTS_FOLDER="subprompts"
+FEEDBACK_GENERAL_BEHAVIOR="General_Global.txt"
+
+# BOT BEHAVIOR CONFIGURATION
+REQUIRE_MENTION_NEW_MESSAGE=False
+REQUIRE_MENTION_THREAD_MESSAGE=True
+ACKNOWLEDGE_NONPROCESSED_MESSAGE=False
+GET_ALL_THREAD_FROM_MESSAGE_LINKS=True
+RECORD_NONPROCESSED_MESSAGE=False
+
+# BOT DEFAULT PLUGINS
+ACTION_INTERACTIONS_DEFAULT_PLUGIN_NAME="main_actions"
+USER_INTERACTIONS_INSTANT_MESSAGING_BEHAVIOR_DEFAULT_PLUGIN_NAME="im_default_behavior"
+GENAI_TEXT_DEFAULT_PLUGIN_NAME="azure_chatgpt"
+GENAI_IMAGE_DEFAULT_PLUGIN_NAME="azure_dalle"
+GENAI_VECTOR_SEARCH_DEFAULT_PLUGIN_NAME="azure_aisearch"
+INTERNAL_DATA_PROCESSING_DEFAULT_PLUGIN_NAME="file_system"
+
+# LOGGING CONFIGURATION
+LOCAL_LOGGING_FILE_PATH="C:\\LOGS\\GENAI_BOT.log"
+
+# SLACK CONFIGURATION
+SLACK_SIGNING_SECRET="your_slack_signing_secret"
+SLACK_BOT_TOKEN="xoxb-your-bot-token"
+SLACK_BOT_USER_ID="U1234567890"
+```
 ## 6.4. Creating a Basic Bot
 **Set Up Slack App and Bot:**
 
