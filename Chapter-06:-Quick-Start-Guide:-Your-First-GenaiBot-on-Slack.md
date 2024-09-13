@@ -33,86 +33,91 @@ The config.yaml file serves as the central configuration point for your GenaiBot
 For this Quick Start guide, we'll focus on a simplified configuration using local file storage and Azure OpenAI. The full config.yaml is extensive, but we'll break it down into manageable sections:
 
 ### 6.3.1. BOT_CONFIG Section
+
+The config.yaml file centralizes the configuration for your GenaiBots project, where you control the bot's behavior, enabled plugins, and service connections. In this section, additional settings have been introduced to fine-tune the bot’s functionality.
+
 ```yaml
 BOT_CONFIG:
-
   # DEBUG
-  LOG_DEBUG_LEVEL: "info"  # Set the logging level (debug, info, warning, error, critical)
+  LOG_DEBUG_LEVEL: "$(LOG_DEBUG_LEVEL)"  # Dynamic log level for easier configuration via environment variables.
 
   # PROMPT
-  PROMPTS_FOLDER: "prompts"  # Folder where your prompt files are located
-  CORE_PROMPT: "core_prompt"  # File name for the Core Prompt (without the .txt extension)
-  MAIN_PROMPT: "main_prompt"  # File name for the Main Prompt 
-  SUBPROMPTS_FOLDER: "subprompts" # Folder for subprompts
-  FEEDBACK_GENERAL_BEHAVIOR: "General_Global.txt" # File for general feedback
+  PROMPTS_FOLDER: "$(PROMPTS_FOLDER)"  # Prompts location
+  CORE_PROMPT: "$(CORE_PROMPT)"
+  MAIN_PROMPT: "$(MAIN_PROMPT)"
+  SUBPROMPTS_FOLDER: "$(SUBPROMPTS_FOLDER)"  # For additional prompts.
+  FEEDBACK_GENERAL_BEHAVIOR: "$(FEEDBACK_GENERAL_BEHAVIOR)"  # File for general feedback.
 
   # COSTS
-  SHOW_COST_IN_THREAD: False  # Show cost information directly in the Slack thread (True/False)
+  SHOW_COST_IN_THREAD: False  # Disable cost visibility in the Slack thread for a cleaner interface.
 
   # BOT BEHAVIOR
-  REQUIRE_MENTION_NEW_MESSAGE: False  # The bot will only respond to new messages if directly mentioned (True/False)
-  REQUIRE_MENTION_THREAD_MESSAGE: True  # The bot will respond to thread messages even if not directly mentioned (True/False)
-  BEGIN_MARKER: "[BEGINIMDETECT]"  # Start marker for the bot's JSON/YAML response
-  END_MARKER: "[ENDIMDETECT]" # End marker for the bot's JSON/YAML response
-  ACKNOWLEDGE_NONPROCESSED_MESSAGE: False # Acknowledge messages that the bot couldn't process (True/False)
-  GET_URL_CONTENT: True  # Fetch and analyze content from URLs in user messages (True/False)
-  LLM_CONVERSION_FORMAT: "json"  # Format for the bot's response (json or yaml)
-  BREAK_KEYWORD: "!STOP"  # Keyword to stop the bot from processing further in a thread
-  START_KEYWORD: "!START"  # Keyword to resume the bot's processing in a thread
+  REQUIRE_MENTION_NEW_MESSAGE: $(REQUIRE_MENTION_NEW_MESSAGE)  # Requires mention in new message.
+  REQUIRE_MENTION_THREAD_MESSAGE: $(REQUIRE_MENTION_THREAD_MESSAGE)
+  RECORD_NONPROCESSED_MESSAGES: $(RECORD_NONPROCESSED_MESSAGES)  # Record unprocessed messages.
+  ACKNOWLEDGE_NONPROCESSED_MESSAGE: $(ACKNOWLEDGE_NONPROCESSED_MESSAGE)
+  GET_ALL_THREAD_FROM_MESSAGE_LINKS: $(GET_ALL_THREAD_FROM_MESSAGE_LINKS)
+
+  BEGIN_MARKER: "[BEGINIMDETECT]"  # Marker for message beginning.
+  END_MARKER: "[ENDIMDETECT]"      # Marker for message end.
+  GET_URL_CONTENT: True  # Enable content fetching from URLs.
+  LLM_CONVERSION_FORMAT: "json"  # Response format.
+  BREAK_KEYWORD: "!STOP"  # Stop keyword for conversation.
+  START_KEYWORD: "!START"  # Start keyword.
 
   # BOT DEFAULT PLUGINS
-  ACTION_INTERACTIONS_DEFAULT_PLUGIN_NAME: "main_actions"  # Default plugin for actions
-  INTERNAL_DATA_PROCESSING_DEFAULT_PLUGIN_NAME: "file_system"  # Default plugin for backend data management
-  USER_INTERACTIONS_INSTANT_MESSAGING_BEHAVIOR_DEFAULT_PLUGIN_NAME: "im_default_behavior" # Default behavior plugin for instant messaging
-  GENAI_TEXT_DEFAULT_PLUGIN_NAME: "azure_chatgpt"  # Default plugin for text generation
-  GENAI_IMAGE_DEFAULT_PLUGIN_NAME: "azure_dalle"  # Default plugin for image generation
-  GENAI_VECTOR_SEARCH_DEFAULT_PLUGIN_NAME: "openai_file_search" # Default plugin for vector search
+  ACTION_INTERACTIONS_DEFAULT_PLUGIN_NAME: "$(ACTION_INTERACTIONS_DEFAULT_PLUGIN_NAME)"
+  INTERNAL_DATA_PROCESSING_DEFAULT_PLUGIN_NAME: "$(INTERNAL_DATA_PROCESSING_DEFAULT_PLUGIN_NAME)"
+  USER_INTERACTIONS_INSTANT_MESSAGING_BEHAVIOR_DEFAULT_PLUGIN_NAME: "$(USER_INTERACTIONS_INSTANT_MESSAGING_BEHAVIOR_DEFAULT_PLUGIN_NAME)"
+  GENAI_TEXT_DEFAULT_PLUGIN_NAME: "$(GENAI_TEXT_DEFAULT_PLUGIN_NAME)"
+  GENAI_IMAGE_DEFAULT_PLUGIN_NAME: "$(GENAI_IMAGE_DEFAULT_PLUGIN_NAME)"
+  GENAI_VECTOR_SEARCH_DEFAULT_PLUGIN_NAME: "$(GENAI_VECTOR_SEARCH_DEFAULT_PLUGIN_NAME)"
 ```
+
 ## 6.3.2. UTILS Section
+
 ```yaml
 UTILS:
   LOGGING:
-    FILE_SYSTEM:
-      PLUGIN_NAME: 'file_system'
-      FILE_PATH: 'C:\LOGS\GENAI_BOT.log'  # Path to the log file 
+    LOCAL_LOGGING:
+      PLUGIN_NAME: 'local_logging'  # Plugin for local logging.
+      LOCAL_LOGGING_FILE_PATH: 'C:\LOGS\GENAI_BOT.log'  # Log location on the file system.
+
+    AZURE_LOGGING:
+      PLUGIN_NAME: 'azure_logging'
+      AZURE_LOGGING_APPLICATIONINSIGHTS_CONNECTION_STRING: <your_applicationinsights_connection_string>  # Azure App Insights for cloud logging.
 ```
 ## 6.3.3. PLUGINS Section
 ```yaml
 PLUGINS:
   # ... Other plugin categories ...
 
+  PLUGINS:
+  ACTION_INTERACTIONS:
+    DEFAULT:
+      MAIN_ACTIONS:
+        PLUGIN_NAME: "main_actions"  # Main action handler for bot actions.
+    CUSTOM: {}  # Placeholder for future custom actions.
+
   BACKEND:
     INTERNAL_DATA_PROCESSING:
       FILE_SYSTEM:
-        PLUGIN_NAME: "file_system"
-        DIRECTORY: "C:\\GenAI"  # Root directory for storing backend data
-        SESSIONS_CONTAINER: "sessions"  # Subdirectory for session data
-        MESSAGES_CONTAINER: "messages"  # Subdirectory for message data
-        # ... Other data containers ...
+        PLUGIN_NAME: "file_system"  # Filesystem-based data handling for session and message storage.
+        FILE_SYSTEM_DIRECTORY: "$(FILE_SYSTEM_DIRECTORY)"
+        FILE_SYSTEM_SESSIONS_CONTAINER: "$(FILE_SYSTEM_SESSIONS_CONTAINER)"
+        FILE_SYSTEM_MESSAGES_CONTAINER: "$(FILE_SYSTEM_MESSAGES_CONTAINER)"
+        # Additional containers for feedback, costs, etc., are similarly configured.
 
   USER_INTERACTIONS:
-    # ... Other user interaction categories ...
-
     INSTANT_MESSAGING:
       SLACK:
-        PLUGIN_NAME: "slack"
-        BEHAVIOR_PLUGIN_NAME: "im_default_behavior"
-        ROUTE_PATH: "/api/get_slacknotification"  # Endpoint for receiving Slack events
-        ROUTE_METHODS: ["POST"]
-        PLUGIN_DIRECTORY: "plugins.user_interactions.plugins"
-        SLACK_MESSAGE_TTL: 3600  # Time (in seconds) after which a message is considered too old to process
-        SLACK_SIGNING_SECRET: "your_slack_signing_secret"
-        SLACK_BOT_TOKEN: "your_slack_bot_token"
-        SLACK_BOT_USER_TOKEN: "your_slack_bot_user_token" 
-        SLACK_BOT_USER_ID: "your_slack_bot_user_id"
-        SLACK_API_URL: "https://slack.com/api/"
-        SLACK_AUTHORIZED_CHANNELS: "your_authorized_channel_ids"  # Comma-separated list of channel IDs
-        SLACK_FEEDBACK_CHANNEL: "your_feedback_channel_id"
-        SLACK_FEEDBACK_BOT_ID: "your_feedback_bot_user_id"
-        MAX_MESSAGE_LENGTH: 2900  # Maximum message length (in characters) before splitting
-        INTERNAL_CHANNEL: "your_internal_channel_id" # Channel for internal logs
-        WORKSPACE_NAME: "your_workspace_name"
-
+        PLUGIN_NAME: "slack"  # Slack integration.
+        SLACK_BEHAVIOR_PLUGIN_NAME: "im_default_behavior"
+        SLACK_ROUTE_PATH: "/api/get_slacknotification"
+        SLACK_PLUGIN_DIRECTORY: "plugins.user_interactions.plugins"
+        SLACK_SIGNING_SECRET: "$(SLACK_SIGNING_SECRET)"  # Security secrets for Slack.
+        SLACK_BOT_TOKEN: "$(SLACK_BOT_TOKEN)"
+        # Other fields for user tokens, channels, etc.
   # ... Other plugin categories ... 
 
   GENAI_INTERACTIONS:
