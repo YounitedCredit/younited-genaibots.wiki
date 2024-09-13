@@ -37,7 +37,7 @@ This document introduces three core tools that streamline the process of handlin
 These tools provide developers with a flexible and efficient means to manage their data, preparing it for optimal interaction with LLMs. By using these tools, users can generate embeddings, index large datasets, and streamline their search processes whether working in local development environments or cloud-based production systems.
 
 ## 1.2 Purpose and Context in the Framework
-In the GenaiBots framework, interacting with vast datasets is essential for tasks like Retrieval-Augmented Generation (RAG). The tools introduced here help prepare and manage this data effectively by focusing on the creation and management of embeddings—vector representations of data used by LLMs for search and information retrieval.
+In the GenaiBots framework, interacting with vast datasets is essential for tasks like **Retrieval-Augmented Generation (RAG)**. The tools introduced here help prepare and manage this data effectively by focusing on the creation and management of embeddings—vector representations of data used by LLMs for search and information retrieval.
 
 The purpose of these tools can be summarized as:
 
@@ -45,40 +45,45 @@ The purpose of these tools can be summarized as:
 - **Data Indexing for Azure AI Search:** The AI Search Import Tool allows developers to import indexed data into Azure AI Search, which is especially useful for handling large-scale datasets in production environments.
 - **Data Preparation:** The Project File Concatenator Script helps in consolidating various datasets, which is critical for managing structured data across multiple files and preparing them for embedding generation.
 
-Within the GenaiBots framework, both local and cloud-based vector search environments are supported. For local development or smaller datasets, the tools can be used to manage and query vectorized data locally. For larger datasets or scalable search solutions, Azure AI Search can be employed, with both environments sharing a common approach to vectorization.
+Within the GenaiBots framework, both **local **and **cloud-based** vector search environments are supported. For local development or smaller datasets, the tools can be used to manage and query vectorized data locally. For larger datasets or scalable search solutions, Azure AI Search can be employed, with both environments sharing a common approach to vectorization.
 
 The tools described in this document ensure that data is prepared for interaction with LLMs in a manner that balances performance, precision, and scalability. This document will guide users through understanding the core concepts of embeddings, chunk sizes, and vector searches, followed by detailed sections on each tool's functionality.
 
 # 2. Introduction to Embeddings and Chunk Size
 ## 2.1 What Are Embeddings?
-Embeddings are mathematical representations of data in the form of dense vectors that capture the meaning and semantic relationships between pieces of information. In the context of Large Language Models (LLMs), embeddings are used to encode text into a format that models can understand, allowing them to perform operations like similarity searches, classification, and retrieval.
+**Embeddings** are mathematical representations of data in the form of dense vectors that capture the meaning and semantic relationships between pieces of information. In the context of **Large Language Models (LLMs)**, embeddings are used to encode text into a format that models can understand, allowing them to perform operations like similarity searches, classification, and retrieval.
 
-At their core, embeddings transform raw textual data into numerical representations (vectors) where semantically similar pieces of information are mapped closer together in a vector space. This allows for more efficient searches based on meaning rather than exact word matching. The distance between vectors in this space often corresponds to the degree of similarity between the underlying texts or documents.
+At their core, embeddings transform raw textual data into numerical representations (vectors) where semantically similar pieces of information are mapped closer together in a vector space. This allows for more efficient searches based on meaning rather than exact word matching. The **distance** between vectors in this space often corresponds to the degree of similarity between the underlying texts or documents.
 
-In the GenaiBots framework, embeddings play a vital role in enabling Retrieval-Augmented Generation (RAG), where vector-based searches allow LLMs to retrieve the most contextually relevant information. This retrieval process is much more effective than traditional keyword-based searches, as it captures the semantic essence of the data.
+In the **GenaiBots framework**, embeddings play a vital role in enabling **Retrieval-Augmented Generation (RAG)**, where vector-based searches allow LLMs to retrieve the most contextually relevant information. This retrieval process is much more effective than traditional keyword-based searches, as it captures the semantic essence of the data.
 
-To create embeddings, data must first be divided into chunks—smaller, manageable pieces of information—which are then processed and encoded into vectors. The size of these chunks directly affects the performance and precision of the search, as smaller chunks can lead to more granular and specific search results, while larger chunks offer broader context but might miss finer details.
+To create embeddings, data must first be divided into **chunks**—smaller, manageable pieces of information—which are then processed and encoded into vectors. The size of these chunks directly affects the performance and precision of the search, as smaller chunks can lead to more granular and specific search results, while larger chunks offer broader context but might miss finer details.
 
 ## 2.2 Importance of Chunk Size: Balancing Precision and Generalization
-The size of the chunks used during the embedding process has a direct impact on the trade-off between precision and generalization in vector-based searches. When creating embeddings, data is divided into smaller segments (chunks) before being converted into vectors. The size of these chunks plays a key role in how well the embedding captures details versus how much context is preserved in each chunk.
+The size of the **chunks** used during the embedding process has a direct impact on the trade-off between precision and generalization in vector-based searches. When creating embeddings, data is divided into smaller segments (chunks) before being converted into vectors. The size of these chunks plays a key role in how well the embedding captures details versus how much context is preserved in each chunk.
 
 ### Precision vs. Generalization
 The balance between precision and generalization is influenced by the chunk size:
 
-- **Smaller Chunks:** Smaller chunks focus on more specific details, leading to high precision. This means that search results are more likely to match exact, detailed queries. However, smaller chunks might lack broader context, resulting in more fragmented and narrowly focused search results.
-- **Larger Chunks:** Larger chunks capture more context, allowing for better generalization. This is useful when a broader understanding of the document or dataset is needed, but at the cost of potentially losing specific details and precision in the results.
+- **Smaller Chunks:** Smaller chunks focus on more specific details, leading to **high precision**. This means that search results are more likely to match exact, detailed queries. However, smaller chunks might lack broader context, resulting in more fragmented and narrowly focused search results.
+- **Larger Chunks:** Larger chunks capture more context, allowing for **better generalization**. This is useful when a broader understanding of the document or dataset is needed, but at the cost of potentially losing specific details and precision in the results.
+
 ### Dynamic Chunking with the File Embedder
-The File Embedder Script within the GenaiBots framework provides flexibility in managing chunk size and offers features to balance the need for precision and generalization:
+The **File Embedder Script** within the GenaiBots framework provides flexibility in managing chunk size and offers features to balance the need for precision and generalization:
 
 - **Fixed Token-Based Chunking:** Developers can set a fixed token limit to ensure that chunks are neither too small nor too large, giving control over how detailed or general the search results should be.
 - **Dynamic Chunking:** This feature allows the tool to create chunks based on document structure (e.g., paragraphs, sections), ensuring that meaningful sections are chunked together without splitting them arbitrarily by a token limit. This preserves important contextual boundaries.
 - **Overlap Between Chunks:** To address the issue of losing context in smaller chunks, the File Embedder allows for overlapping tokens between consecutive chunks. This overlap ensures that important information near chunk boundaries is not lost, preserving continuity between searches.
-### Flexible Search with Document and Passage Identifiers
-In addition to managing chunk size, the use of document IDs and passage IDs in the GenaiBots framework adds an extra layer of flexibility to vector-based searches:
 
-Each document is assigned a document ID, while chunks of the document (passages) are tagged with a passage ID. These identifiers enable more granular search options, allowing developers to retrieve specific chunks or entire documents based on their needs.
+By offering these flexible chunking options, the **File Embedder** tool enables developers to find the optimal balance between retrieving precise results and maintaining enough context for generalization. The choice of chunk size should be guided by the specific use case—whether the goal is to obtain granular, detailed search results or to capture a broader understanding of the content.
+
+### Flexible Search with Document and Passage Identifiers
+In addition to managing chunk size, the use of **document IDs** and **passage IDs** in the GenaiBots framework adds an extra layer of flexibility to vector-based searches:
+
+Each document is assigned a **document ID**, while chunks of the document (passages) are tagged with a **passage ID**. These identifiers enable more granular search options, allowing developers to retrieve specific chunks or entire documents based on their needs.
 This flexibility means that searches can be structured in different ways, retrieving entire documents when broader context is needed, or pinpointing specific passages for highly detailed queries.
-The use of document and passage IDs also makes it easy to collect related data or associated chunks, giving developers the ability to gather additional context or supplementary information as needed.
+The use of **document and passage IDs** also makes it easy to collect related data or associated chunks, giving developers the ability to gather additional context or supplementary information as needed.
+
 By offering flexible chunking and powerful identification through document IDs and passage IDs, the framework allows for a highly adaptable search experience. Whether developers need precision, generalization, or a mix of both, the GenaiBots tools provide the control and versatility to manage data effectively.
 
 # 3. File Embedder Script
@@ -87,54 +92,54 @@ By offering flexible chunking and powerful identification through document IDs a
 
 This script is designed to process documents and generate embeddings, playing a critical role in enabling vector-based search by creating high-quality embeddings from raw text data. These embeddings allow for efficient retrieval of relevant information based on semantic meaning, which is fundamental to the functioning of large language models (LLMs).
 
-This script also addresses the issue of managing chunk size dynamically, helping balance precision and generalization as discussed earlier. By leveraging the File Embedder, users can convert text data into a format that can be efficiently queried by LLMs, whether locally or in a cloud environment such as Azure AI Search.
+This script also addresses the issue of managing chunk size dynamically, helping balance precision and generalization as discussed earlier. By leveraging the **File Embedder**, users can convert text data into a format that can be efficiently queried by LLMs, whether locally or in a cloud environment such as Azure AI Search.
 
 In the following sections, we will explore the specific purpose of the script, how it fits into the overall framework, and provide detailed instructions on its installation, usage, and practical examples.
 
 ## 3.1 Introduction
-The File Embedder Script, located at /tools/vectorization/file_embedder.py, is designed to handle the critical task of embedding generation within the GenaiBots framework. Embeddings are essential for vector-based searches, where textual data is transformed into dense vectors that can be compared for similarity or relevance. This script enables the creation of these embeddings, making it easier for LLMs to perform precise searches over vast amounts of data.
+The **File Embedder Script**, located at `/tools/vectorization/file_embedder.py`, is designed to handle the critical task of embedding generation within the GenaiBots framework. Embeddings are essential for vector-based searches, where textual data is transformed into dense vectors that can be compared for similarity or relevance. This script enables the creation of these embeddings, making it easier for LLMs to perform precise searches over vast amounts of data.
 
-A key feature of this script is its dynamic chunking capability, which allows documents to be divided into meaningful segments before they are embedded. Users can choose between fixed-size token chunking or dynamic chunking based on document structure (such as paragraphs or headings). This flexibility helps tailor the embedding process to the specific needs of the dataset, improving both precision and contextual understanding.
+A key feature of this script is its **dynamic chunking capability**, which allows documents to be divided into meaningful segments before they are embedded. Users can choose between fixed-size token chunking or dynamic chunking based on document structure (such as paragraphs or headings). This flexibility helps tailor the embedding process to the specific needs of the dataset, improving both precision and contextual understanding.
 
-The File Embedder Script supports both local environments, where smaller datasets can be processed, and cloud-based workflows using Azure AI Search, enabling seamless scalability. Its ability to process multiple file types, apply token overlaps, and generate output in structured formats (such as JSON or CSV) makes it a versatile tool for embedding management within the GenaiBots framework.
+The **File Embedder Script** supports both local environments, where smaller datasets can be processed, and cloud-based workflows using Azure AI Search, enabling seamless scalability. Its ability to process multiple file types, apply token overlaps, and generate output in structured formats (such as JSON or CSV) makes it a versatile tool for embedding management within the GenaiBots framework.
 
 In the upcoming sections, we will discuss how this script is used in the framework and provide examples of its implementation to show how it enhances the overall embedding and search capabilities of GenaiBots.
 
 ## 3.2 Context of Use
-The File Embedder Script plays a critical role in preparing data for vector-based search within the GenaiBots framework. It is primarily used when users need to transform raw text data into embeddings, which are essential for enabling semantic searches—searches that focus on the meaning of the content rather than exact keyword matching.
+The **File Embedder Script** plays a critical role in preparing data for **vector-based search** within the GenaiBots framework. It is primarily used when users need to transform raw text data into embeddings, which are essential for enabling semantic searches—searches that focus on the meaning of the content rather than exact keyword matching.
 
 This script is particularly useful in scenarios where datasets are too large or complex to handle with traditional keyword-based search systems. By converting documents into vector representations, the framework allows for much more nuanced and accurate searches, improving the ability of Large Language Models (LLMs) to retrieve relevant information.
 
 ### Local and Cloud-Based Workflows
-The File Embedder is designed to be flexible, supporting both local and cloud-based workflows.
+The **File Embedder** is designed to be flexible, supporting both local and cloud-based workflows.
 
 - **Local Use:** During development, the script is ideal for processing small to medium-sized datasets on local machines, allowing developers to quickly generate embeddings for testing and smaller-scale applications.
 
-- **Cloud Integration (Azure AI Search):** For larger datasets or production environments, the script can generate embeddings that integrate seamlessly with Azure AI Search, enabling scalable vector-based search in the cloud. The embeddings generated by the script can be indexed and queried using Azure’s robust search infrastructure.
+- **Cloud Integration (Azure AI Search):** For larger datasets or production environments, the script can generate embeddings that integrate seamlessly with **Azure AI Search**, enabling scalable vector-based search in the cloud. The embeddings generated by the script can be indexed and queried using Azure’s robust search infrastructure.
 
 ### Dynamic Chunking for Tailored Search
-One of the key reasons for using the File Embedder Script is its dynamic chunking feature, which provides the flexibility to adapt to different document types and use cases:
+One of the key reasons for using the **File Embedder Script** is its **dynamic chunking** feature, which provides the flexibility to adapt to different document types and use cases:
 
 For documents that are highly structured, such as research papers, code documentation, or books, the ability to chunk text dynamically (e.g., by paragraphs or sections) ensures that important segments remain intact, preserving context and meaning in the embeddings.
 In less structured documents or where token-based limitations are more relevant, the script allows for fixed-size chunking, enabling developers to control how much information is embedded into each chunk.
-Additionally, with the use of document IDs and passage IDs, the framework allows flexible and targeted searches at both the document and passage level. This means that the embeddings generated by the script can be used to either retrieve specific chunks of text or larger portions of the document, providing flexibility depending on the type of search query.
+Additionally, with the use of **document IDs** and **passage IDs**, the framework allows flexible and targeted searches at both the document and passage level. This means that the embeddings generated by the script can be used to either retrieve specific chunks of text or larger portions of the document, providing flexibility depending on the type of search query.
 
 ### Integration with Other Tools
-The File Embedder is often used in conjunction with the AI Search Import Tool for managing and importing vectorized data into Azure AI Search. After generating embeddings with the File Embedder, these embeddings can be indexed and made searchable in both local and cloud environments, making the tool a central part of the data processing pipeline in GenaiBots.
+The **File Embedder** is often used in conjunction with the **AI Search Import Tool** for managing and importing vectorized data into Azure AI Search. After generating embeddings with the **File Embedder**, these embeddings can be indexed and made searchable in both local and cloud environments, making the tool a central part of the data processing pipeline in GenaiBots.
 
 This integration ensures that the embeddings generated are not only useful for immediate local searches but can also be easily scaled for large, cloud-based systems without needing to significantly modify the workflow.
 
 In the next section, we will walk through the installation steps and prerequisites for setting up and running the File Embedder Script effectively.
 
 ## 3.3 Installation and Prerequisites
-Before using the File Embedder Script, it is essential to ensure that all necessary dependencies are installed and the environment is properly configured. This section outlines the prerequisites and steps needed to set up the File Embedder Script.
+Before using the File Embedder Script, it is essential to ensure that all necessary dependencies are installed and the environment is properly configured. This section outlines the prerequisites and steps needed to set up the **File Embedder Script**.
 
 ### Prerequisites
-To run the File Embedder Script, you need:
+To run the **File Embedder Script**, you need:
 
-- **Python:** The script is written in Python, so having Python installed on your machine is essential. It is recommended to use Python 3.7 or later.
+1. **Python:** The script is written in Python, so having Python installed on your machine is essential. It is recommended to use Python 3.7 or later.
 
-- **Required Libraries:** The script relies on several external Python libraries. These libraries are listed in the requirements.txt file located in the /tools/vectorization/ directory. Here’s a breakdown of the key dependencies:
+2. **Required Libraries:** The script relies on several external Python libraries. These libraries are listed in the `requirements.txt` file located in the `/tools/vectorization/` directory. Here’s a breakdown of the key dependencies:
 
 * **NumPy**: Used for numerical computations.
 * **Pandas**: Used for handling data frames and structured data.
@@ -145,14 +150,14 @@ To run the File Embedder Script, you need:
 * **Azure SDK**: Includes packages such as azure-core and azure-search-documents for integration with Azure AI Search.
 
 ### Installation Steps
-
-1. Clone the GenaiBots framework repository that contains the File Embedder Script.
+1. **Clone the Repository:**
+Clone the GenaiBots framework repository that contains the File Embedder Script.
 
 ```bash
 git clone <repository-url>
 ```
 
-2. Navigate to the /tools/vectorization/ Directory:
+2. **Navigate to the /tools/vectorization/ Directory:**
 
 Move into the directory where the File Embedder Script and its dependencies are located.
 
@@ -160,19 +165,19 @@ Move into the directory where the File Embedder Script and its dependencies are 
 cd /tools/vectorization/
 ```
 
-3. Install Dependencies:
+3. **Install Dependencies:**
 
-Install the required Python libraries using the requirements.txt file. This will ensure all dependencies are installed in your environment.
+Install the required Python libraries using the `requirements.txt` file. This will ensure all dependencies are installed in your environment.
 
 ```bash
 pip install -r requirements.txt
 ```
 
-4. Set Up API Access:
+4. **Set Up API Access:**
 
-Ensure you have access to the OpenAI API for embedding generation. You will need an API key and an endpoint from Azure OpenAI.
-Sign up or log in to your Azure OpenAI account.
-Set up your Azure OpenAI API key and endpoint URL. This information will be needed when running the script to authenticate requests.
+* Ensure you have access to the **OpenAI API** for embedding generation. You will need an **API key** and an **endpoint** from Azure OpenAI.
+  * Sign up or log in to your **Azure OpenAI** account.
+  * Set up your Azure OpenAI API key and endpoint URL. This information will be needed when running the script to authenticate requests.
 
 `File Location`
 `As a reminder, the File Embedder Script is located at:`
