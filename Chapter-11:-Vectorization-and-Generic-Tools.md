@@ -218,6 +218,7 @@ The script allows you to specify the maximum number of tokens per chunk using th
 * Example
 ```bash
 python file_embedder.py --input /path/to/docs --output /path/to/output --max_tokens 500
+```
 
 4. Dynamic Chunking Based on Document Structure (`--dynamic_chunking`)
 
