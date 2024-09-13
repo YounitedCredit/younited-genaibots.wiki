@@ -21,3 +21,5 @@ This ChatGPT bot is trained on the framework knowledge, feel free to ask him que
 [Chapter 9 Plugin Guide: Extending the Power of GenaiBots](https://github.com/YounitedCredit/younited-genaibots/wiki/Chapter-9-Plugin-Guide:-Extending-the-Power-of-GenaiBots)
 
 [Chapter 10: Configuration Deep Dive: Mastering the config.yaml File](https://github.com/YounitedCredit/younited-genaibots/wiki/Chapter-N10:-Configuration-Deep-Dive:-Mastering-the-config.yaml-File)
+
+[Chapter 11: Vectorization and generic Tools](https://github.com/YounitedCredit/younited-genaibots/wiki/Chapter-11:-Vectorization-and-Generic-Tools)
