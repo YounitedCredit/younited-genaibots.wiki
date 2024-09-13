@@ -639,264 +639,287 @@ Logs will be generated for each batch uploaded, including error handling in case
 These examples demonstrate the versatility of the AI Search Import Tool and how it can be adapted for different use cases, including creating indexes, uploading data in batches, handling errors, and working with large datasets. By configuring the tool properly, users can efficiently manage their vector-based search operations within Azure AI Search.
 
 # 5. Project File Concatenator Script
-The Project File Concatenator Script, located in the GenaiBots framework at /tools/vectorization/concat_project_files.py, is a versatile tool designed to process and concatenate multiple files into a single output. It helps organize large amounts of text, code, or documentation by combining files while excluding unnecessary ones based on user-defined rules.
+The Project File Concatenator Script, located in the GenaiBots framework at `/tools/vectorization/concat_project_files.py`, is a versatile tool designed to process and concatenate multiple files into a single output. It helps organize large amounts of text, code, or documentation by combining files while excluding unnecessary ones based on user-defined rules.
 
-This tool is particularly useful in preparing structured data for embedding generation or vector-based search. By consolidating scattered files into a cohesive, clean format, the Concatenator makes it easier to pass large volumes of text into tools like the File Embedder Script or even directly to language models (LLMs) for analysis.
+This tool is particularly useful in preparing structured data for **embedding generation** or **vector-based search**. By consolidating scattered files into a cohesive, clean format, the **Concatenator** makes it easier to pass large volumes of text into tools like the **File Embedder Script** or even directly to language models (LLMs) for analysis.
 
 In the following sections, we will dive into the purpose of this tool, explain its key features, and walk through its installation and practical use cases.
 
-5.1 Introduction
-The Project File Concatenator Script is designed to help developers manage large projects that consist of many files spread across multiple directories. It streamlines the process of collecting and organizing these files by concatenating them into a single output file while applying filtering and exclusion rules based on the needs of the user.
+## 5.1 Introduction
+The **Project File Concatenator Script** is designed to help developers manage large projects that consist of many files spread across multiple directories. It streamlines the process of collecting and organizing these files by **concatenating** them into a single output file while applying filtering and exclusion rules based on the needs of the user.
 
-In complex projects—especially in codebases, documentation, or research repositories—files are often spread out across various directories. Some files are important for embedding or processing (e.g., Markdown documentation, code comments), while others are irrelevant (e.g., compiled binaries, hidden files, test data). The Concatenator allows you to gather only the relevant files, cleaning up and processing the text to remove unnecessary characters or sections (like Markdown syntax or code comments) along the way.
+In complex projects—especially in codebases, documentation, or research repositories—files are often spread out across various directories. Some files are important for embedding or processing (e.g., Markdown documentation, code comments), while others are irrelevant (e.g., compiled binaries, hidden files, test data). The **Concatenator** allows you to gather only the relevant files, cleaning up and processing the text to remove unnecessary characters or sections (like Markdown syntax or code comments) along the way.
 
 This tool simplifies the preparation of text for:
 
-Embedding generation: By gathering relevant text into one clean file, the concatenated output can be easily processed by the File Embedder Script for vectorization.
-LLM interaction: For large projects, it’s important to present data to LLMs in a coherent format. The concatenator ensures that only relevant files and sections are included, avoiding unnecessary noise.
-Project archiving: Developers can also use this tool to consolidate a large project for archival or documentation purposes, ensuring that the important files are captured in a clean and organized format.
+* **Embedding generation**: By gathering relevant text into one clean file, the concatenated output can be easily processed by the **File Embedder Script** for vectorization.
+* **LLM interaction**: For large projects, it’s important to present data to LLMs in a coherent format. The concatenator ensures that only relevant files and sections are included, avoiding unnecessary noise.
+* **Project archiving**: Developers can also use this tool to consolidate a large project for archival or documentation purposes, ensuring that the important files are captured in a clean and organized format.
+
 The script supports powerful features like:
 
-.gitignore support: Excludes files and directories specified in the .gitignore file.
-Custom exclusion patterns: Users can define specific patterns or file extensions to be excluded.
-Dynamic directory bypass: Specific directories can be skipped entirely.
-Text cleaning: Removes unnecessary formatting, comments, or Markdown syntax from the files, outputting clean text.
+* **.gitignore support**: Excludes files and directories specified in the `.gitignore` file.
+* **Custom exclusion patterns**: Users can define specific patterns or file extensions to be excluded.
+* **Dynamic directory bypass**: Specific directories can be skipped entirely.
+* **Text cleaning**: Removes unnecessary formatting, comments, or Markdown syntax from the files, outputting clean text.
 In the next sections, we’ll explain the context in which this tool is used, how to install and set it up, and provide examples of how it simplifies project file management and preparation.
 
-5.2 Context of Use
-The Project File Concatenator Script is primarily used in scenarios where developers or data engineers need to organize, clean, and prepare large sets of files for further processing. It is especially useful in managing complex projects with numerous files spread across different directories, where not all files are relevant to the task at hand.
+## 5.2 Context of Use
+The **Project File Concatenator Script** is primarily used in scenarios where developers or data engineers need to organize, clean, and prepare large sets of files for further processing. It is especially useful in managing complex projects with numerous files spread across different directories, where not all files are relevant to the task at hand.
 
-Embedding Generation and Vector Search Preparation
-One of the main use cases for the Concatenator Script is preparing text data for embedding generation. When working with a project that contains multiple relevant text files, such as documentation, code comments, or research papers, the script helps by:
+### Embedding Generation and Vector Search Preparation
+One of the main use cases for the **Concatenator Script** is preparing text data for embedding generation. When working with a project that contains multiple relevant text files, such as documentation, code comments, or research papers, the script helps by:
 
-Consolidating text files: It combines relevant files into a single, large text file, ready for embedding.
-Filtering out unnecessary files: By integrating .gitignore support and custom exclusion patterns, the script ensures that only the necessary files are processed. Files like binary data, test files, and irrelevant documentation are skipped, reducing noise in the output.
-Cleaning text for embeddings: The script can strip Markdown syntax, comments, and other extraneous content, outputting clean, readable text that can be processed by the File Embedder Script to generate embeddings. This ensures that only meaningful data is included in the vectorization process, which improves the quality and relevance of subsequent vector-based searches.
-Project Management and Archiving
-The Project File Concatenator Script is also useful for project archiving, where developers or project managers want to capture relevant parts of a project’s documentation or codebase in a clean and consolidated format. This is particularly helpful in the following scenarios:
+* **Consolidating text files**: It combines relevant files into a single, large text file, ready for embedding.
+* **Filtering out unnecessary files**: By integrating **.gitignore** support and custom exclusion patterns, the script ensures that only the necessary files are processed. Files like binary data, test files, and irrelevant documentation are skipped, reducing noise in the output.
+* **Cleaning text for embeddings**: The script can strip Markdown syntax, comments, and other extraneous content, outputting clean, readable text that can be processed by the **File Embedder Script** to generate embeddings. This ensures that only meaningful data is included in the vectorization process, which improves the quality and relevance of subsequent vector-based searches.
 
-Project handoff: When transferring a project to a new team or archiving it for future use, the script can be used to collect all critical documentation and code files, removing unnecessary clutter.
-Documentation generation: For projects where detailed documentation is spread across multiple files, the concatenator helps gather and clean the content, creating a single, organized output file that can be used for reference or further documentation tasks.
-Use in Complex Development Projects
-In large development projects, codebases often include many directories, temporary files, and test data that are irrelevant to the task of embedding generation or preparing text for LLM interaction. The Project File Concatenator allows you to bypass irrelevant directories (such as /tests/ or /build/), ensuring that the output focuses only on meaningful content, such as /src/ or /docs/ directories.
+### Project Management and Archiving
+The **Project File Concatenator Script** is also useful for project archiving, where developers or project managers want to capture relevant parts of a project’s documentation or codebase in a clean and consolidated format. This is particularly helpful in the following scenarios:
+
+- **Project handoff**: When transferring a project to a new team or archiving it for future use, the script can be used to collect all critical documentation and code files, removing unnecessary clutter.
+- **Documentation generation**: For projects where detailed documentation is spread across multiple files, the concatenator helps gather and clean the content, creating a single, organized output file that can be used for reference or further documentation tasks.
+
+### Use in Complex Development Projects
+In large development projects, codebases often include many directories, temporary files, and test data that are irrelevant to the task of embedding generation or preparing text for LLM interaction. The **Project File Concatenator** allows you to bypass irrelevant directories (such as `/tests/` or `/build/`), ensuring that the output focuses only on meaningful content, such as `/src/` or `/docs/` directories.
 
 For example, when working on a project with:
 
-Multiple file types: The script allows users to include only specific file types, such as .md, .txt, or .py files, while excluding others like .png, .exe, or .log.
-Codebases: It supports dynamic directory bypass and .gitignore support, allowing developers to exclude temporary or auto-generated files while keeping relevant code comments and documentation for further embedding or search tasks.
-In summary, the Project File Concatenator Script is an essential tool in the GenaiBots framework for preparing data from complex projects. It ensures that large collections of files are cleaned, filtered, and structured, so they can be processed efficiently by other tools like the File Embedder Script or used directly with LLMs for information retrieval.
+* **Multiple file types**: The script allows users to include only specific file types, such as `.md`, `.txt`, or `.py` files, while excluding others like `.png`, `.exe`, or `.log`.
+* **Codebases**: It supports dynamic directory bypass and `.gitignore` support, allowing developers to exclude temporary or auto-generated files while keeping relevant code comments and documentation for further embedding or search tasks.
+
+In summary, the **Project File Concatenator Script** is an essential tool in the **GenaiBots framework** for preparing data from complex projects. It ensures that large collections of files are cleaned, filtered, and structured, so they can be processed efficiently by other tools like the **File Embedder Script** or used directly with LLMs for information retrieval.
 
 In the next section, we will discuss how to install and set up the script, including necessary dependencies and configuration options.
 
-5.3 Installation and Prerequisites
-To use the Project File Concatenator Script, you must ensure that your environment is correctly set up with all necessary dependencies. This section outlines the steps for installation, including the libraries you need and configuration options.
+## 5.3 Installation and Prerequisites
+To use the **Project File Concatenator Script**, you must ensure that your environment is correctly set up with all necessary dependencies. This section outlines the steps for installation, including the libraries you need and configuration options.
 
-Prerequisites
+### Prerequisites
 Before running the Concatenator Script, make sure you have the following:
 
-Python:
+1. **Python**:
 
-Ensure you have Python 3.7 or later installed. The script is written in Python and uses several external libraries for file management, logging, and data handling.
-Required Python Libraries:
+Ensure you have **Python 3.7** or later installed. The script is written in Python and uses several external libraries for file management, logging, and data handling.
+2. **Required Python Libraries**:
 
-The script requires several Python libraries, which can be installed via the requirements.txt file located in the /tools/vectorization/ directory. The core dependencies are:
-colorama: Adds colorful output to console logs for better readability.
-logging: Standard Python logging module for tracking the script's progress and errors.
-fnmatch: Used for pattern matching when excluding files based on specific patterns (e.g., hidden files or .gitignore entries).
-re: Python’s regular expression module for cleaning text and file paths.
-Input Files:
+The script requires several Python libraries, which can be installed via the `requirements.txt` file located in the `/tools/vectorization/` directory. The core dependencies are:
+  * **colorama**: Adds colorful output to console logs for better readability.
+  * **logging**: Standard Python logging module for tracking the script's progress and errors.
+  * **fnmatch**: Used for pattern matching when excluding files based on specific patterns (e.g., hidden files or `.gitignore` entries).
+  * **re**: Python’s regular expression module for cleaning text and file paths.
+3. **Input Files**:
 
-The script is designed to process large directories of files, so ensure you have a well-structured project directory that you want to concatenate. This can include code files, Markdown documentation, or text-based content.
-Optional: .gitignore File:
+* The script is designed to process large directories of files, so ensure you have a well-structured project directory that you want to concatenate. This can include code files, Markdown documentation, or text-based content.
+4. **Optional:** `.gitignore` **File**:
 
-If your project contains a .gitignore file, the script can automatically exclude the files and directories specified in it. This is useful for ignoring temporary files, build directories, or other irrelevant content.
-Installation Steps
-Clone the Repository:
+If your project contains a `.gitignore` file, the script can automatically exclude the files and directories specified in it. This is useful for ignoring temporary files, build directories, or other irrelevant content.
 
-Begin by cloning the GenaiBots repository where the Project File Concatenator Script is located:
+### Installation Steps
+1. **Clone the Repository**:
+
+* Begin by cloning the GenaiBots repository where the **Project File Concatenator** Script is located:
 
 ```bash
 git clone <repository-url>
 ```
 
-Navigate to the /tools/vectorization/ Directory:
+2. **Navigate to the /tools/vectorization/ Directory**:
 
 Once the repository is cloned, navigate to the directory where the script is stored:
 ```bash
 cd /tools/vectorization/
 ```
 
-Install Dependencies:
+3. **Install Dependencies**:
 
-Use the requirements.txt file to install the required Python libraries:
+Use the `requirements.txt` file to install the required Python libraries:
 ```bash
 pip install -r requirements.txt
 ```
 
-Set Up Input and Output Paths:
+4. Set Up Input and Output Paths:
 
 Prepare the input directory that contains the project files you want to concatenate. You will also need to specify an output file where the concatenated text will be saved. Ensure that your directory contains only the files you wish to process or set up exclusion patterns.
 
-Example Setup:
+### Example Setup:
 If you have a project directory with documentation and code files and want to concatenate them into a single file, follow these steps:
 
-Ensure your directory is properly structured (e.g., /docs/ and /src/).
-Exclude any unnecessary directories, such as /tests/ or /build/, using the appropriate script options.
-Define any file extensions to include (e.g., .md, .txt, .py) for concatenation.
-After installation, you’re ready to configure and run the Project File Concatenator Script. In the next section, we’ll explain how the script works, covering the key options and how to execute the concatenation process.
+* Ensure your directory is properly structured (e.g., `/docs/` and `/src/`).
+* Exclude any unnecessary directories, such as `/tests/` or `/build/`, using the appropriate script options.
+* Define any file extensions to include (e.g., `.md`, `.txt`, `.py`) for concatenation.
+After installation, you’re ready to configure and run the **Project File Concatenator Script**. In the next section, we’ll explain how the script works, covering the key options and how to execute the concatenation process.
 
-5.4 How the Script Works
-The Project File Concatenator Script processes and consolidates multiple files from a project directory into a single output file, applying filters and exclusions based on user-defined rules. This section explains the internal workflow of the script and the key configuration options you can use to customize the concatenation process.
+***
 
-Core Workflow
+## 5.4 How the Script Works
+The **Project File Concatenator** Script processes and consolidates multiple files from a project directory into a single output file, applying filters and exclusions based on user-defined rules. This section explains the internal workflow of the script and the key configuration options you can use to customize the concatenation process.
+
+### Core Workflow
 The core functionality of the script follows these key steps:
 
-Input Directory Scanning:
+1. **Input Directory Scanning**:
 
-The script begins by scanning the input directory specified by the user. It recursively traverses all subdirectories, identifying files that match the inclusion criteria (e.g., specific file types) and applying any exclusion patterns.
-File Filtering:
+* The script begins by scanning the input directory specified by the user. It recursively traverses all subdirectories, identifying files that match the inclusion criteria (e.g., specific file types) and applying any exclusion patterns.
+2. **File Filtering**:
 
-The script uses several filtering mechanisms to determine which files to include or exclude in the final concatenation:
-File Extension Filtering (--include_files): You can specify a list of file types (e.g., .md, .txt, .py) that should be included in the concatenation process.
-Directory Bypass (--bypass_dirs): Specific directories, such as /tests/ or /build/, can be skipped entirely.
-Custom Exclude Patterns (--ignore-patterns): You can define patterns (e.g., hidden files, cache folders) to be excluded from the concatenation.
-.gitignore Support (--use-gitignore): If the project contains a .gitignore file, the script will automatically exclude files and directories listed in it.
-Text Cleaning and Preprocessing:
+* The script uses several filtering mechanisms to determine which files to include or exclude in the final concatenation:
+  * **File Extension Filtering** (`--include_files`): You can specify a list of file types (e.g., .md, .txt, .py) that should be included in the concatenation process.
+  * **Directory Bypass** (`--bypass_dirs`): Specific directories, such as /tests/ or /build/, can be skipped entirely.
+  * **Custom Exclude Patterns** (`--ignore-patterns`): You can define patterns (e.g., hidden files, cache folders) to be excluded from the concatenation.
+  * **.gitignore Support** (`--use-gitignore`): If the project contains a `.gitignore` file, the script will automatically exclude files and directories listed in it.
 
-After identifying the relevant files, the script processes their content to clean and prepare the text for concatenation:
-Markdown and Code Cleaning: It removes unnecessary syntax such as Markdown headers, code blocks, list markers, or comments, leaving clean, readable text.
-Text Normalization: Line breaks, extra spaces, and formatting inconsistencies are resolved to ensure the final output is uniform and easy to read.
-Concatenation:
+3. **Text Cleaning and Preprocessing**:
 
-The processed files are concatenated into a single output file. Each file’s content is prefixed with its file path and filename, providing context for the reader or downstream tools. This is especially useful when embedding or analyzing the content later.
-Output File:
+* After identifying the relevant files, the script processes their content to clean and prepare the text for concatenation:
+  * **Markdown and Code Cleaning**: It removes unnecessary syntax such as Markdown headers, code blocks, list markers, or comments, leaving clean, readable text.
+  * **Text Normalization**: Line breaks, extra spaces, and formatting inconsistencies are resolved to ensure the final output is uniform and easy to read.
 
-The final concatenated content is written to the specified output file. The user can define the path and filename of the output file, ensuring that the cleaned and filtered text is organized for future use.
-Key Configuration Options
-The Project File Concatenator Script provides a range of configuration options that give users control over which files are included, how they are processed, and how the output is generated. Here are the most important options:
+4. **Concatenation**:
 
-Input Path (--input):
+* The processed files are concatenated into a single output file. Each file’s content is prefixed with its **file path** and **filename**, providing context for the reader or downstream tools. This is especially useful when embedding or analyzing the content later.
+5. **Output File**:
 
-Specifies the path to the directory that contains the project files to be concatenated.
-Example
+* The final concatenated content is written to the specified output file. The user can define the path and filename of the output file, ensuring that the cleaned and filtered text is organized for future use.
+
+### Key Configuration Options
+The **Project File Concatenator Script** provides a range of configuration options that give users control over which files are included, how they are processed, and how the output is generated. Here are the most important options:
+
+1. **Input Path** (`--input`):
+
+* Specifies the path to the directory that contains the project files to be concatenated.
+* **Example:**
 ```bash
 python concat_project_files.py --input /path/to/project --output output.txt
 ```
 
-Output File (--output):
+2. **Output File** (`--output`):
 
-Defines the path and filename of the output file where the concatenated content will be saved.
+* Defines the path and filename of the output file where the concatenated content will be saved.
 
-Example
+* **Example:**
 ```bash
 python concat_project_files.py --input /path/to/project --output /path/to/output.txt
 ```
 
-File Extension Filtering (--include_files):
+3. **File Extension Filtering** (`--include_files`):
 
-Allows you to specify which file types should be included in the concatenation process. This is useful when a project contains multiple file types, but only certain types (e.g., .md, .py, .txt) are relevant for embedding or search.
+* Allows you to specify which file types should be included in the concatenation process. This is useful when a project contains multiple file types, but only certain types (e.g., `.md`, `.py`, `.txt`) are relevant for embedding or search.
 
-Example
+* **Example:**
 ```bash
 python concat_project_files.py --input /path/to/project --output output.txt --include_files .md .py
 ```
 
-Directory Bypass (--bypass_dirs):
+4. **Directory Bypass** (`--bypass_dirs`):
 
-Bypasses specific directories from being scanned or concatenated. This is useful for ignoring irrelevant directories such as /tests/ or /build/.
+Bypasses specific directories from being scanned or concatenated. This is useful for ignoring irrelevant directories such as `/tests/` or `/build/`.
 
-Example
+* **Example:**
 ```bash
 python concat_project_files.py --input /path/to/project --output output.txt --bypass_dirs ./tests ./build
 ```
 
-Custom Exclude Patterns (--ignore-patterns):
+5. **Custom Exclude Patterns** (`--ignore-patterns`):
 
-Allows you to define custom patterns to exclude certain files or directories (e.g., hidden files, cache directories, or temporary files).
+* Allows you to define custom patterns to exclude certain files or directories (e.g., hidden files, cache directories, or temporary files).
 
-Example
+* **Example:**
 ```bash
 python concat_project_files.py --input /path/to/project --output output.txt --ignore-patterns "__pycache__" ".*"
 ```
 
-.gitignore Support (--use-gitignore):
+6. **.gitignore Support** (`--use-gitignore`):
 
-If the project contains a .gitignore file, enabling this option will ensure that the script respects the ignore patterns specified in the .gitignore file. This is useful for automatically excluding files that are not part of the project’s core content.
+If the project contains a `.gitignore` file, enabling this option will ensure that the script respects the ignore patterns specified in the `.gitignore` file. This is useful for automatically excluding files that are not part of the project’s core content.
 
-Example
+* **Example:**
 ```bash
 python concat_project_files.py --input /path/to/project --output output.txt --use-gitignore
 ```
 
-Exclude Empty Files (--exclude_empty):
+7. **Exclude Empty Files** (`--exclude_empty`):
 
-This option skips empty files during concatenation, ensuring that only files with actual content are included in the final output.
+* This option skips empty files during concatenation, ensuring that only files with actual content are included in the final output.
 
-Example
+* **Example:**
 ```bash
 python concat_project_files.py --input /path/to/project --output output.txt --exclude_empty
 ```
 
-Process Flow Overview
-File Collection: The script scans the project directory, identifying files that match the inclusion criteria while excluding those specified in the patterns or .gitignore.
+### Process Flow Overview
+1. **File Collection**: The script scans the project directory, identifying files that match the inclusion criteria while excluding those specified in the patterns or `.gitignore`.
 
-Text Processing: Files are processed and cleaned by removing unnecessary syntax (such as Markdown headers or code block markers), normalizing line breaks, and ensuring uniform text formatting.
+2. **Text Processing**: Files are processed and cleaned by removing unnecessary syntax (such as Markdown headers or code block markers), normalizing line breaks, and ensuring uniform text formatting.
 
-Concatenation: The cleaned text from each file is concatenated into the output file. Each file's content is prefixed with its original file path and name, making it easy to trace the origin of the content.
+3. **Concatenation**: The cleaned text from each file is concatenated into the output file. Each file's content is prefixed with its original file path and name, making it easy to trace the origin of the content.
 
-Logging and Output: The script logs its progress throughout the concatenation process, including any excluded files or errors encountered. Once complete, the final output file is ready for further processing or embedding generation.
+4. **Logging and Output**: The script logs its progress throughout the concatenation process, including any excluded files or errors encountered. Once complete, the final output file is ready for further processing or embedding generation.
+
+***
 
 The Project File Concatenator Script is a flexible tool that simplifies the management of large collections of project files, consolidating them into a clean, organized format for future use. In the next section, you can explore usage examples that demonstrate the script’s functionality in different scenarios.
 
-5.5 Usage Examples
-The Project File Concatenator Script is designed to be highly customizable, allowing users to handle different project structures, file types, and exclusion patterns. Below are several practical examples of how to use the script in various scenarios to prepare data for embedding, documentation, or other project management tasks.
+## 5.5 Usage Examples
+The **Project File Concatenator** Script is designed to be highly customizable, allowing users to handle different project structures, file types, and exclusion patterns. Below are several practical examples of how to use the script in various scenarios to prepare data for embedding, documentation, or other project management tasks.
 
-Example 1: Basic Concatenation of Markdown Files
+***
+
+### Example 1: Basic Concatenation of Markdown Files
 In this example, we concatenate all .md files from a project directory into a single output file. This is useful for combining project documentation or readme files into one comprehensive document.
 
 ```bash
 python concat_project_files.py --input /path/to/project --output output.txt --include_files .md
 ```
 
-Explanation:
+**Explanation:**
 
-The script scans the project directory and finds all files with the .md extension.
-These Markdown files are cleaned and concatenated into output.txt.
-Unnecessary Markdown syntax, such as headers and code blocks, is removed, leaving clean text.
-Example 2: Concatenating Python Code and Markdown Files, Bypassing Test Directories
-In this scenario, we want to include only .py and .md files, but we want to skip the /tests/ and /docs/old/ directories. This is helpful when preparing source code and documentation for analysis but excluding test files.
+* The script scans the project directory and finds all files with the `.md` extension.
+* These Markdown files are cleaned and concatenated into `output.txt`.
+* Unnecessary Markdown syntax, such as headers and code blocks, is removed, leaving clean text.
+
+***
+
+###Example 2: Concatenating Python Code and Markdown Files, Bypassing Test Directories
+In this scenario, we want to include only `.py` and `.md` files, but we want to skip the `/tests/` and `/docs/old/` directories. This is helpful when preparing source code and documentation for analysis but excluding test files.
 
 ```bash
 python concat_project_files.py --input /path/to/project --output output.txt --include_files .md .py --bypass_dirs ./tests ./docs/old
 ```
 
-Explanation:
+**Explanation:**
 
-Only .md and .py files are included in the concatenation.
-Directories such as /tests/ and /docs/old/ are bypassed, ensuring that irrelevant test or old documentation files are not included.
-The cleaned output is saved to output.txt.
-Example 3: Using a .gitignore File for Exclusions
-If your project contains a .gitignore file, the script can automatically exclude files and directories listed in it. This is useful for projects that already define irrelevant files through .gitignore.
+* Only `.md` and `.py` files are included in the concatenation.
+* Directories such as `/tests/` and `/docs/old/` are bypassed, ensuring that irrelevant test or old documentation files are not included.
+* The cleaned output is saved to `output.txt`.
+
+***
+
+### Example 3: Using a .gitignore File for Exclusions
+If your project contains a `.gitignore` file, the script can automatically exclude files and directories listed in it. This is useful for projects that already define irrelevant files through `.gitignore`.
 
 ```bash
 python concat_project_files.py --input /path/to/project --output output.txt --use-gitignore
 ```
 
-Explanation:
+**Explanation:**
 
-The script scans the .gitignore file and automatically excludes any files or directories listed in it.
-This is particularly useful for excluding build directories, binaries, or other temporary files that are not part of the core project content.
-Example 4: Concatenating Files While Excluding Hidden Files and Empty Files
+* The script scans the `.gitignore` file and automatically excludes any files or directories listed in it.
+* This is particularly useful for excluding build directories, binaries, or other temporary files that are not part of the core project content.
+
+***
+
+### Example 4: Concatenating Files While Excluding Hidden Files and Empty Files
 In this example, we include Markdown files but exclude any hidden files (files that start with a dot) and any empty files.
 
 ```bash
 python concat_project_files.py --input /path/to/project --output output.txt --include_files .md --ignore-patterns ".*" --exclude_empty
 ```
 
-Explanation:
+**Explanation:**
 
-The --ignore-patterns ".*" flag excludes all hidden files (e.g., .env, .git).
-The --exclude_empty flag skips any files that are empty, ensuring that only files with meaningful content are included in the output.
+* The `--ignore-patterns` ".*" flag excludes all hidden files (e.g., `.env`, `.git`).
+* The `--exclude_empty` flag skips any files that are empty, ensuring that only files with meaningful content are included in the output.
 Example 5: Creating a Consolidated Output of Mixed Project Files
 Here, we concatenate a mix of .md (Markdown), .py (Python), and .txt (text) files from the project, but exclude the /build/ and /dist/ directories.
 
@@ -904,20 +927,26 @@ Here, we concatenate a mix of .md (Markdown), .py (Python), and .txt (text) file
 python concat_project_files.py --input /path/to/project --output output.txt --include_files .md .py .txt --bypass_dirs ./build ./dist
 ```
 
-Explanation:
+**Explanation:**
 
-This example is useful for projects where you want to gather all source code and documentation into a single file while excluding irrelevant build artifacts or compiled directories.
-The final output file includes clean, concatenated content from the Markdown, Python, and text files, ignoring the directories that contain unnecessary files.
-Example 6: Combining Project Files with Custom Exclusion Patterns
-In this case, we combine all files but exclude certain patterns, such as temporary directories or Python cache files (__pycache__).
+* This example is useful for projects where you want to gather all source code and documentation into a single file while excluding irrelevant build artifacts or compiled directories.
+* The final output file includes clean, concatenated content from the Markdown, Python, and text files, ignoring the directories that contain unnecessary files.
+
+***
+
+### Example 6: Combining Project Files with Custom Exclusion Patterns
+In this case, we combine all files but exclude certain patterns, such as temporary directories or Python cache files (`__pycache__`).
 
 ```bash
 python concat_project_files.py --input /path/to/project --output output.txt --ignore-patterns "__pycache__" "*.tmp" ".*"
 ```
 
-Explanation:
+**Explanation:**
 
-The --ignore-patterns "__pycache__" "*.tmp" ".*" flag ensures that Python cache directories, temporary files (.tmp), and hidden files are excluded from the final concatenation.
-This is ideal for projects with many temporary or cached files that aren’t relevant for concatenation.
-These examples demonstrate how flexible and powerful the Project File Concatenator Script is when managing project files. By adjusting the options and patterns, you can quickly prepare large, complex projects for embedding generation, LLM interaction, or documentation purposes. Whether you need to concatenate specific file types, exclude irrelevant directories, or clean up content for further processing, the script offers a robust solution for organizing project data.
+*The `--ignore-patterns` "`__pycache__`" "`*.tmp`" "`.*`" flag ensures that Python cache directories, temporary files (`.tmp`), and hidden files are excluded from the final concatenation.
+* This is ideal for projects with many temporary or cached files that aren’t relevant for concatenation.
+
+***
+
+These examples demonstrate how flexible and powerful the Project **File Concatenator Script** is when managing project files. By adjusting the options and patterns, you can quickly prepare large, complex projects for embedding generation, LLM interaction, or documentation purposes. Whether you need to concatenate specific file types, exclude irrelevant directories, or clean up content for further processing, the script offers a robust solution for organizing project data.
 
