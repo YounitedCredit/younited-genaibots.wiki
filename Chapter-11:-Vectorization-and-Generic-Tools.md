@@ -1,29 +1,28 @@
 # Table of Contents
-1. Embedding Management and Data Processing Tools Overview
-  1.1 Introduction
-  1.2 Purpose and Context in the Framework
-2. Introduction to Embeddings and Chunk Size
-  2.1 What Are Embeddings?
-  2.2 Importance of Chunk Size in Vector Search
-  2.3 Trade-offs: Precision vs. Generalization
-  2.4 Techniques for Managing Chunk Size in the Framework
-3. File Embedder Script
-  3.1 Introduction
-  3.2 Context of Use
-  3.3 Installation and Prerequisites
-  3.4 How the Script Works
-  3.5 Usage Examples
-4. AI Search Import Tool
-  4.1 Introduction
-  4.2 Context of Use
-  4.3 Installation and Prerequisites
-  4.4 How the Script Works
-  4.5 Usage Examples
-5. Project File Concatenator Script
-  5.1 Introduction
-  5.2 Context of Use
-  5.3 Installation and Prerequisites
-  5.4 How the Script Works
+- [1. Embedding Management and Data Processing Tools Overview](#embedding-management-and-data-processing-tools-overview)
+  - [1.1 Introduction](#11-introduction)
+  - [1.2 Purpose and Context in the Framework](#12-purpose-and-context-in-the-framework)
+- [2. Introduction to Embeddings and Chunk Size](#introduction-to-embeddings-and-chunk-size)
+  - [2.1 What Are Embeddings?](#21-what-are-embeddings)
+  - [2.2 Importance of Chunk Size in Vector Search](#22-importance-of-chunk-size-in-vector-search)
+  - [2.3 Techniques for Managing Chunk Size in the Framework](#23-techniques-for-managing-chunk-size-in-the-framework)
+- [3. File Embedder Script](#file-embedder-script)
+  - [3.1 Introduction](#31-introduction)
+  - [3.2 Context of Use](#32-context-of-use)
+  - [3.3 Installation and Prerequisites](#33-installation-and-prerequisites)
+  - [3.4 How the Script Works](#34-how-the-script-works)
+  - [3.5 Usage Examples](#35-usage-examples)
+- [4. AI Search Import Tool](#ai-search-import-tool)
+  - [4.1 Introduction](#41-introduction)
+  - [4.2 Context of Use](#42-context-of-use)
+  - [4.3 Installation and Prerequisites](#43-installation-and-prerequisites)
+  - [4.4 How the Script Works](#44-how-the-script-works)
+  - [4.5 Usage Examples](#45-usage-examples)
+- [5. Project File Concatenator Script](#project-file-concatenator-script)
+  - [5.1 Introduction](#51-introduction)
+  - [5.2 Context of Use](#52-context-of-use)
+  - [5.3 Installation and Prerequisites](#53-installation-and-prerequisites)
+  - [5.4 How the Script Works](#54-how-the-script-works)
 
 # 1. Embedding Management and Data Processing Tools Overview
 ## 1.1 Introduction
