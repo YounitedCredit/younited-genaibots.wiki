@@ -89,9 +89,6 @@ UTILS:
 ```
 ## 6.3.3. PLUGINS Section
 ```yaml
-PLUGINS:
-  # ... Other plugin categories ...
-
   PLUGINS:
   ACTION_INTERACTIONS:
     DEFAULT:
@@ -117,12 +114,9 @@ PLUGINS:
         SLACK_PLUGIN_DIRECTORY: "plugins.user_interactions.plugins"
         SLACK_SIGNING_SECRET: "$(SLACK_SIGNING_SECRET)"  # Security secrets for Slack.
         SLACK_BOT_TOKEN: "$(SLACK_BOT_TOKEN)"
-        # Other fields for user tokens, channels, etc.
-  # ... Other plugin categories ... 
+        # Other fields for user tokens, channels, etc.  
 
-  GENAI_INTERACTIONS:
-    # ... Other GenAI interaction categories ...
-
+  GENAI_INTERACTIONS:  
     TEXT:
       AZURE_CHATGPT:
         PLUGIN_NAME: "azure_chatgpt"
