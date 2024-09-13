@@ -224,6 +224,15 @@ FILE_SYSTEM_ABORT_CONTAINER="abort"  # Directory for aborted operations
 FILE_SYSTEM_VECTORS_CONTAINER="vectors"  # Directory for vector data
 FILE_SYSTEM_CUSTOM_ACTIONS_CONTAINER="custom_actions"  # Directory for custom action files
 
+# GENAI INTERACTIONS - VECTORSEARCH (OpenAI File Search)
+# ====================================================
+OPENAI_FILE_SEARCH_OPENAI_KEY="your_openai_api_key"  # OpenAI API key for file search
+OPENAI_FILE_SEARCH_OPENAI_ENDPOINT="https://your-openai-endpoint.openai.azure.com/"  # OpenAI endpoint URL for file search
+OPENAI_FILE_SEARCH_OPENAI_API_VERSION="2023-06-01-preview"  # OpenAI API version for file search
+OPENAI_FILE_SEARCH_MODEL_HOST="azure"  # Host for the model (e.g., "azure" or "openai")
+OPENAI_FILE_SEARCH_MODEL_NAME="your_ada_deployment_name"  # Model name for embeddings (e.g., "text-embedding-ada-002")
+OPENAI_FILE_SEARCH_RESULT_COUNT=5  # Number of search results to return
+OPENAI_FILE_SEARCH_INDEX_NAME="your_index_name"  # Name of the search index
 ```
 ## 6.4. Creating a Basic Bot
 **Set Up Slack App and Bot:**
