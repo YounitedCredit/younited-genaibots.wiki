@@ -194,60 +194,60 @@ Chunk the Data: The script divides the text into smaller segments (chunks) based
 ### Key Features and Parameters
 Here are the key features and parameters you need to understand to use the File Embedder Script effectively:
 
-1. Input Path (--input)
+1. Input Path (`--input`)
 
-The --input parameter specifies the path to the file or directory containing the documents you wish to process. This can be a single document or an entire folder of documents.
+The `--input` parameter specifies the path to the file or directory containing the documents you wish to process. This can be a single document or an entire folder of documents.
 
 * Example: 
 ```bash
 python file_embedder.py --input /path/to/document.txt --output /path/to/output
 ```
 
-2. Output Path and Format (--output, --output_format)
+2. Output Path and Format (`--output`, `--output_format`)
 
-The --output parameter defines where the generated embeddings will be saved, while --output_format lets you choose between CSV and JSON formats.
+The `--output` parameter defines where the generated embeddings will be saved, while --output_format lets you choose between CSV and JSON formats.
 
 * Example:
 ```bash
 python file_embedder.py --input /path/to/docs --output /path/to/output --output_format json
 ```
 
-3. Token-based Chunking (--max_tokens)
+3. Token-based Chunking (`--max_tokens`)
 
-The script allows you to specify the maximum number of tokens per chunk using the --max_tokens parameter. This option is particularly useful when you want fine-grained control over the chunk size, helping balance precision and generalization.
+The script allows you to specify the maximum number of tokens per chunk using the `--max_tokens` parameter. This option is particularly useful when you want fine-grained control over the chunk size, helping balance precision and generalization.
 
 * Example
 ```bash
 python file_embedder.py --input /path/to/docs --output /path/to/output --max_tokens 500
 
-4. Dynamic Chunking Based on Document Structure (--dynamic_chunking)
+4. Dynamic Chunking Based on Document Structure (`--dynamic_chunking`)
 
-When enabled, the --dynamic_chunking option splits the document based on its structure, such as paragraphs or headings, rather than by token count. This ensures that meaningful sections of text remain intact, preserving context within the embedding.
+When enabled, the `--dynamic_chunking` option splits the document based on its structure, such as paragraphs or headings, rather than by token count. This ensures that meaningful sections of text remain intact, preserving context within the embedding.
 
 * Example
 ```bash
 python file_embedder.py --input /path/to/docs --output /path/to/output --dynamic_chunking
 ```
 
-5. Token Overlap Between Chunks (--overlap_tokens)
+5. Token Overlap Between Chunks (`--overlap_tokens`)
 
-The --overlap_tokens parameter allows you to specify how many tokens should overlap between consecutive chunks. This is useful to maintain continuity between chunks, ensuring that important information that lies near the boundary of a chunk isn't lost when embedding.
+The `--overlap_tokens` parameter allows you to specify how many tokens should overlap between consecutive chunks. This is useful to maintain continuity between chunks, ensuring that important information that lies near the boundary of a chunk isn't lost when embedding.
 
 * Example
 ```bash
 python file_embedder.py --input /path/to/docs --output /path/to/output --overlap_tokens 50
 ```
 
-6. Source Type and Azure DevOps Wiki Integration (--source_type, --wiki_url)
+6. Source Type and Azure DevOps Wiki Integration (`--source_type`, `--wiki_url`)
 
-The script supports multiple source types, such as local file systems and Azure DevOps Wiki. If you’re working with an Azure DevOps Wiki, you can use the --source_type and --wiki_url parameters to process and embed wiki content.
+The script supports multiple source types, such as local file systems and Azure DevOps Wiki. If you’re working with an Azure DevOps Wiki, you can use the `--source_type` and `--wiki_url` parameters to process and embed wiki content.
 
 * Example:
 ```bash
 python file_embedder.py --input /path/to/docs --output /path/to/output --source_type azure_devops_wiki --wiki_url https://your-domain.visualstudio.com/your-project/_wiki/wikis/your-project.wiki
 ```
 
-7. Model Selection (--model_name)
+7. Model Selection (`--model_name`)
 
 You can specify which model to use for generating embeddings. By default, the script uses text-embedding-3-large, but you can provide any supported model name.
 
@@ -256,18 +256,18 @@ You can specify which model to use for generating embeddings. By default, the sc
 python file_embedder.py --input /path/to/docs --output /path/to/output --model_name "your-custom-model"
 ```
 
-8. Generating an Azure Cognitive Search Index (--index_name)
+8. Generating an Azure Cognitive Search Index (`--index_name`)
 
-If you plan to use the embeddings in Azure Cognitive Search, you can provide an index name using the --index_name parameter. The script will generate an index definition based on the embedding output, which can be uploaded to Azure Search for vector-based search queries.
+If you plan to use the embeddings in Azure Cognitive Search, you can provide an index name using the `--index_name` parameter. The script will generate an index definition based on the embedding output, which can be uploaded to Azure Search for vector-based search queries.
 
 * Example
 ```bash
 python file_embedder.py --input /path/to/docs --output /path/to/output --index_name my_search_index
 ```
 
-9. OpenAI API Credentials (--openai_key, --openai_endpoint)
+9. OpenAI API Credentials (`--openai_key`, `--openai_endpoint`)
 
-For embedding generation, you need to provide the OpenAI API key and endpoint using the --openai_key and --openai_endpoint parameters. This allows the script to interact with the Azure OpenAI service.
+For embedding generation, you need to provide the OpenAI API key and endpoint using the `--openai_key` and `--openai_endpoint` parameters. This allows the script to interact with the Azure OpenAI service.
 
 * Example
 ```bash
