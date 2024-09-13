@@ -92,7 +92,7 @@ This script also addresses the issue of managing chunk size dynamically, helping
 
 In the following sections, we will explore the specific purpose of the script, how it fits into the overall framework, and provide detailed instructions on its installation, usage, and practical examples.
 
-##3.1 Introduction
+## 3.1 Introduction
 The File Embedder Script, located at /tools/vectorization/file_embedder.py, is designed to handle the critical task of embedding generation within the GenaiBots framework. Embeddings are essential for vector-based searches, where textual data is transformed into dense vectors that can be compared for similarity or relevance. This script enables the creation of these embeddings, making it easier for LLMs to perform precise searches over vast amounts of data.
 
 A key feature of this script is its dynamic chunking capability, which allows documents to be divided into meaningful segments before they are embedded. Users can choose between fixed-size token chunking or dynamic chunking based on document structure (such as paragraphs or headings). This flexibility helps tailor the embedding process to the specific needs of the dataset, improving both precision and contextual understanding.
@@ -101,7 +101,7 @@ The File Embedder Script supports both local environments, where smaller dataset
 
 In the upcoming sections, we will discuss how this script is used in the framework and provide examples of its implementation to show how it enhances the overall embedding and search capabilities of GenaiBots.
 
-##3.2 Context of Use
+## 3.2 Context of Use
 The File Embedder Script plays a critical role in preparing data for vector-based search within the GenaiBots framework. It is primarily used when users need to transform raw text data into embeddings, which are essential for enabling semantic searches—searches that focus on the meaning of the content rather than exact keyword matching.
 
 This script is particularly useful in scenarios where datasets are too large or complex to handle with traditional keyword-based search systems. By converting documents into vector representations, the framework allows for much more nuanced and accurate searches, improving the ability of Large Language Models (LLMs) to retrieve relevant information.
