@@ -150,42 +150,86 @@ In your project directory, create a .env file.
 Populate it with the necessary environment variables.
 GenaiBots provides a template .env file in the /templates/config directory. You can use this template to quickly set up your environment configuration:
 Here is the default structure of the .env template:
+
 ```ini
 # ====================================================
 # BOT CONFIGURATION
 # ====================================================
-LOG_DEBUG_LEVEL="info"
-LOAD_ACTIONS_FROM_BACKEND=False
+LOG_DEBUG_LEVEL="info"  # Set the logging level (e.g., "info", "debug", "warning", "error")
+LOAD_ACTIONS_FROM_BACKEND=False  # Whether to load actions from backend storage
 
+# ====================================================
 # PROMPT CONFIGURATION
-PROMPTS_FOLDER="prompts"
-CORE_PROMPT="core_prompt"
-MAIN_PROMPT="main_prompt"
-SUBPROMPTS_FOLDER="subprompts"
-FEEDBACK_GENERAL_BEHAVIOR="General_Global.txt"
+# ====================================================
+PROMPTS_FOLDER="prompts"  # Directory where prompt files are stored
+CORE_PROMPT="core_prompt"  # Filename of the core prompt
+MAIN_PROMPT="main_prompt"  # Filename of the main prompt
+SUBPROMPTS_FOLDER="subprompts"  # Directory for subprompt files
+FEEDBACK_GENERAL_BEHAVIOR="General_Global.txt"  # Filename for general feedback behavior
 
+# ====================================================
 # BOT BEHAVIOR CONFIGURATION
-REQUIRE_MENTION_NEW_MESSAGE=False
-REQUIRE_MENTION_THREAD_MESSAGE=True
-ACKNOWLEDGE_NONPROCESSED_MESSAGE=False
-GET_ALL_THREAD_FROM_MESSAGE_LINKS=True
-RECORD_NONPROCESSED_MESSAGE=False
+# ====================================================
+REQUIRE_MENTION_NEW_MESSAGE=False  # Require bot mention in new messages to trigger response
+REQUIRE_MENTION_THREAD_MESSAGE=True  # Require bot mention in thread messages to trigger response
+ACKNOWLEDGE_NONPROCESSED_MESSAGE=False  # Acknowledge messages that are not processed
+GET_ALL_THREAD_FROM_MESSAGE_LINKS=True  # Fetch all thread messages from message links
+RECORD_NONPROCESSED_MESSAGE=False  # Record messages that are not processed
 
+# ====================================================
 # BOT DEFAULT PLUGINS
-ACTION_INTERACTIONS_DEFAULT_PLUGIN_NAME="main_actions"
-USER_INTERACTIONS_INSTANT_MESSAGING_BEHAVIOR_DEFAULT_PLUGIN_NAME="im_default_behavior"
-GENAI_TEXT_DEFAULT_PLUGIN_NAME="azure_chatgpt"
-GENAI_IMAGE_DEFAULT_PLUGIN_NAME="azure_dalle"
-GENAI_VECTOR_SEARCH_DEFAULT_PLUGIN_NAME="azure_aisearch"
-INTERNAL_DATA_PROCESSING_DEFAULT_PLUGIN_NAME="file_system"
+# ====================================================
+ACTION_INTERACTIONS_DEFAULT_PLUGIN_NAME="main_actions"  # Default plugin for action interactions
+USER_INTERACTIONS_INSTANT_MESSAGING_BEHAVIOR_DEFAULT_PLUGIN_NAME="im_default_behavior"  # Default plugin for instant messaging behavior
+GENAI_TEXT_DEFAULT_PLUGIN_NAME="azure_chatgpt"  # Default plugin for text generation
+GENAI_IMAGE_DEFAULT_PLUGIN_NAME="azure_dalle"  # Default plugin for image generation
+GENAI_VECTOR_SEARCH_DEFAULT_PLUGIN_NAME="azure_aisearch"  # Default plugin for vector search
+INTERNAL_DATA_PROCESSING_DEFAULT_PLUGIN_NAME="file_system"  # Default plugin for internal data processing
 
-# LOGGING CONFIGURATION
-LOCAL_LOGGING_FILE_PATH="C:\\LOGS\\GENAI_BOT.log"
+# ====================================================
+# LOGGING - LOCAL LOGGING
+# ====================================================
+LOCAL_LOGGING_FILE_PATH="C:\\LOGS\\GENAI_BOT.log"  # File path for storing local logs
 
-# SLACK CONFIGURATION
-SLACK_SIGNING_SECRET="your_slack_signing_secret"
-SLACK_BOT_TOKEN="xoxb-your-bot-token"
-SLACK_BOT_USER_ID="U1234567890"
+# ====================================================
+# USER INTERACTIONS - INSTANT MESSAGING (SLACK) CONFIGURATION
+# ====================================================
+SLACK_SIGNING_SECRET="your_slack_signing_secret"  # Slack signing secret for verifying requests
+SLACK_BOT_TOKEN="xoxb-your-bot-token"  # Bot user OAuth access token
+SLACK_BOT_USER_TOKEN="xoxp-your-user-token"  # User OAuth access token
+SLACK_BOT_USER_ID="U1234567890"  # Slack bot user ID
+SLACK_AUTHORIZED_CHANNELS="C1234567890,C0987654321"  # Comma-separated list of authorized channel IDs
+SLACK_FEEDBACK_CHANNEL=""  # Channel ID for feedback messages
+SLACK_INTERNAL_CHANNEL="C1122334455"  # Internal channel ID for bot communications
+SLACK_WORKSPACE_NAME="your_workspace_name"  # Name of the Slack workspace
+SLACK_AUTHORIZE_DIRECT_MESSAGE=True  # Allow direct messages to the bot
+
+# ====================================================
+# GENAI INTERACTIONS - TEXT (Azure ChatGPT)
+# ====================================================
+AZURE_CHATGPT_INPUT_TOKEN_PRICE="0.0025"  # Cost per input token for Azure ChatGPT
+AZURE_CHATGPT_OUTPUT_TOKEN_PRICE="0.01"  # Cost per output token for Azure ChatGPT
+AZURE_CHATGPT_OPENAI_KEY="your_azure_openai_api_key"  # Azure OpenAI API key
+AZURE_CHATGPT_OPENAI_ENDPOINT="https://your-openai-endpoint.openai.azure.com/"  # Azure OpenAI endpoint URL
+AZURE_CHATGPT_OPENAI_API_VERSION="2023-06-01-preview"  # Azure OpenAI API version
+AZURE_CHATGPT_MODEL_NAME="gpt-4-turbo-ga"  # Model name for Azure ChatGPT
+AZURE_CHATGPT_VISION_MODEL_NAME="gpt-4-vision"  # Model name for vision capabilities in Azure ChatGPT
+
+# ====================================================
+# BACKEND - FILE SYSTEM CONFIGURATION
+# ====================================================
+FILE_SYSTEM_DIRECTORY="C:\\GenAI"  # Root directory for file system storage
+FILE_SYSTEM_SESSIONS_CONTAINER="sessions"  # Directory for session data
+FILE_SYSTEM_MESSAGES_CONTAINER="messages"  # Directory for message data
+FILE_SYSTEM_FEEDBACKS_CONTAINER="feedbacks"  # Directory for feedback data
+FILE_SYSTEM_CONCATENATE_CONTAINER="concatenate"  # Directory for concatenated data
+FILE_SYSTEM_PROMPTS_CONTAINER="prompts"  # Directory for prompt files
+FILE_SYSTEM_COSTS_CONTAINER="costs"  # Directory for cost data
+FILE_SYSTEM_PROCESSING_CONTAINER="processing"  # Directory for processing data
+FILE_SYSTEM_ABORT_CONTAINER="abort"  # Directory for aborted operations
+FILE_SYSTEM_VECTORS_CONTAINER="vectors"  # Directory for vector data
+FILE_SYSTEM_CUSTOM_ACTIONS_CONTAINER="custom_actions"  # Directory for custom action files
+
 ```
 ## 6.4. Creating a Basic Bot
 **Set Up Slack App and Bot:**
