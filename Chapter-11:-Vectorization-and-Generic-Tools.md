@@ -450,10 +450,10 @@ You need an active **Azure subscription** and an **Azure AI Search service** set
 3. **Python Libraries**:
 The tool requires several external libraries, all of which are listed in the requirements.txt file located in the /tools/vectorization/ directory. These libraries include:
 
-* **azure-core**: Azure SDK core library for making API requests.
-* **azure-search-documents**: Required for managing Azure AI Search indexes and uploading data.
-* **colorama**: Used to format colorful console output for improved readability.
-* **logging**: Standard Python logging for error and process management.
+  * **azure-core**: Azure SDK core library for making API requests.
+  * **azure-search-documents**: Required for managing Azure AI Search indexes and uploading data.
+  * **colorama**: Used to format colorful console output for improved readability.
+  * **logging**: Standard Python logging for error and process management.
 These libraries can be installed via the requirements.txt file.
 
 4. **JSON Data Files**:
