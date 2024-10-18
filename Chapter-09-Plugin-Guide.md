@@ -194,15 +194,15 @@ class MyactionCustom(ActionBase):
         # HOW TO LOG
         self.logger.info("This is an info log")
         # HOW TO SEND A MESSAGE TO THE USER, BY DEFAULT IS_INTERNAL is False and send the message to the user
-        await self.instant_messaging_dispatcher.send_message(event=event, message="This is a message", message_type="text")
+        await self.instant_messaging_dispatcher.send_message(event=event, message="This is a message", message_type=MessageType.TEXT)
         # HOW TO SEND A MESSAGE TO THE INTERNAL CHANNEL
-        await self.instant_messaging_dispatcher.send_message(event=event, message="This is a message", message_type="text", is_internal=True)
+        await self.instant_messaging_dispatcher.send_message(event=event, message="This is a message", message_type=MessageType.TEXT, is_internal=True)
         
         # YOU CAN SEND A MESSAGE AS A COMMENT IN THE THREAD FOR AUTOMATED RESPONSES FOR EXAMPLE
-        await self.instant_messaging_dispatcher.send_message(event=event, message="This is a message", message_type="comment")
+        await self.instant_messaging_dispatcher.send_message(event=event, message="This is a message", message_type=MessageType.COMMENT)
         
         # YOU CAN ALSO SEND A TEXT BLOCK
-        await self.instant_messaging_dispatcher.send_message(event=event, message="This is a code block", message_type="codeblock", title="Code block title")
+        await self.instant_messaging_dispatcher.send_message(event=event, message="This is a code block", message_type=MessageType.CODEBLOCK, title="Code block title")
         
         # HERE IS AN EXAMPLE OF HOW TO USE THE GENAI DISPATCHER TO SEND A MESSAGE TO THE GENAI PLUGIN
         event_copy = copy.deepcopy(event)
@@ -220,7 +220,7 @@ To send a message using the dispatcher, use the following code snippet:
 self.instant_messaging_dispatcher.send_message(
     event=event,
     message=message,
-    message_type="comment",
+    message_type=MessageType.TEXT,
     is_internal=True
 )
 ```
@@ -238,9 +238,9 @@ Usage: This object is crucial for ensuring that the message is sent to the corre
 - **message_type:**
 
 **Purpose:** The message_type parameter defines how the message should be formatted or displayed. GenaiBots supports several types:
-* text: The default message type, which sends plain text.
-* comment: Displays the message in a comment-style block, often used for secondary or less prominent information.
-* codeblock: Renders the message as a block of code. This is particularly useful for sharing code snippets or formatted text.
+* MessageType.TEXT: The default message type, which sends plain text.
+* MessageType.COMMENT: Displays the message in a comment-style block, often used for secondary or less prominent information.
+* MessageType.CODEBLOCK: Renders the message as a block of code. This is particularly useful for sharing code snippets or formatted text.
 Usage: Choose the message type based on the content and context of the message. For example, use codeblock when sending a code snippet or structured text that needs clear formatting.
 
 - **title (optional):**
