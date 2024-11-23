@@ -2,24 +2,24 @@ Welcome to the younited-genaibots wiki! **_This wiki is in progress and will be 
 
 This ChatGPT bot is trained on the framework knowledge, feel free to ask him questions regarding installation, configuration and development for this framework : https://chatgpt.com/g/g-HGEDT9hA2-genaibots-assistant
 
-[Chapter 1: Introduction to GenaiBots](https://github.com/YounitedCredit/younited-genaibots/wiki/Chapter-1:-Introduction-to-GenaiBots)
+[Chapter 1: Introduction to GenaiBots](https://github.com/YounitedCredit/younited-genaibots/wiki/Chapter-01:-Introduction-to-GenaiBots)
 
-[Chapter 2: Functional Overview](https://github.com/YounitedCredit/younited-genaibots/wiki/Chapter-2:-Functional-Overview:-GenaiBots-in-Action)
+[Chapter 2: Functional Overview](https://github.com/YounitedCredit/younited-genaibots/wiki/Chapter-02:-Functional-Overview)
 
-[Chapter 3: Understanding GenAI Bot Operations](https://github.com/YounitedCredit/younited-genaibots/wiki/Chapter-3:-Understanding-GenAI-Bot-Operations:-The-Brain-Behind-the-Bot)
+[Chapter 3: Understanding GenAI Bot Operations](https://github.com/YounitedCredit/younited-genaibots/wiki/Chapter-03:-Understanding-GenAI-Bot-Operations)
 
-[Chapter 4: Available Features](https://github.com/YounitedCredit/younited-genaibots/wiki/Chapter-4:-Available-Features:-The-Powerhouse-of-GenaiBots)
+[Chapter 4: Available Features](https://github.com/YounitedCredit/younited-genaibots/wiki/Chapter-04:-Available-Features)
 
-[Chapter 5: Architecture](https://github.com/YounitedCredit/younited-genaibots/wiki/Chapter-5-Architecture:-The-Blueprint-of-GenaiBots)
+[Chapter 5: Architecture](https://github.com/YounitedCredit/younited-genaibots/wiki/Chapter-05-Architecture)
 
-[Chapter 6: Quick Start Guide: Your First GenaiBot on Slack](https://github.com/YounitedCredit/younited-genaibots/wiki/Chapter-6:-Quick-Start-Guide:-Your-First-GenaiBot-on-Slack)
+[Chapter 6: Quick Start Guide: Your First GenaiBot on Slack](https://github.com/YounitedCredit/younited-genaibots/wiki/Chapter-06:-Quick-Start-Guide)
 
-[Chapter 7: General Instructions on Setting Up and Extending GenaiBots](https://github.com/YounitedCredit/younited-genaibots/wiki/Chapter-7-Tutorials:-Setting-Up-and-Extending-GenaiBots)
+[Chapter 7: General Instructions on Setting Up and Extending GenaiBots](https://github.com/YounitedCredit/younited-genaibots/wiki/Chapter-07:-General-Instructions-on-Setting-Up-and-Extending-GenaiBots)
 
-[Chapter 8: Actions: The Building Blocks of Conversational Workflows](https://github.com/YounitedCredit/younited-genaibots/wiki/Chapter-8:-Actions:-The-Building-Blocks-of-Conversational-Workflows)
+[Chapter 8: Actions: The Building Blocks of Conversational Workflows](https://github.com/YounitedCredit/younited-genaibots/wiki/Chapter-08:-Actions)
 
-[Chapter 9 Plugin Guide](https://github.com/YounitedCredit/younited-genaibots/wiki/Chapter-9-Plugin-Guide:-Extending-the-Power-of-GenaiBots)
+[Chapter 9 Plugin Guide](https://github.com/YounitedCredit/younited-genaibots/wiki/Chapter-09-Plugin-Guide)
 
-[Chapter 10: Configuration config.yaml Deep Dive](https://github.com/YounitedCredit/younited-genaibots/wiki/Chapter-N10:-Configuration-Deep-Dive:-Mastering-the-config.yaml-File)
+[Chapter 10: Configuration config.yaml Deep Dive](https://github.com/YounitedCredit/younited-genaibots/wiki/Chapter-10:-Configuration-Deep-Dive)
 
 [Chapter 11: Vectorization and generic Tools](https://github.com/YounitedCredit/younited-genaibots/wiki/Chapter-11:-Vectorization-and-Generic-Tools)
