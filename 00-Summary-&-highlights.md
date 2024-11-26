@@ -129,12 +129,6 @@ The following modules play a supporting role:
 * **Backend Data Management:** Handles the storage and retrieval of data, such as conversation history, feedback, and prompts.
 * **Configuration Manager:**  Loads and manages the bot's configuration settings from `config.yaml` and environment variables.
 
-
-```
-**(Include a diagram here visually depicting the interaction between these modules.  A simple flow chart or block diagram would suffice.)**
-```
-
-
 This architecture promotes modularity and extensibility, allowing developers to easily add new platforms, integrate different AI models, and create custom actions to tailor the bot to their specific needs.
 
 ## Plugin Ecosystem: Extending GenaiBots
