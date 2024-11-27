@@ -2,6 +2,8 @@ Welcome to the younited-genaibots wiki! **_This wiki is in progress and will be 
 
 This ChatGPT bot is trained on the framework knowledge, feel free to ask him questions regarding installation, configuration and development for this framework : https://chatgpt.com/g/g-HGEDT9hA2-genaibots-assistant
 
+Quickstart installation guide: https://medium.com/@pilosite/genaibots-tutorial-part-1-installing-younitedcredits-genai-framework-2f9e7f583fc0
+
 [Chapter 0: Summary / TLDR](https://github.com/YounitedCredit/younited-genaibots/wiki/00-Summary-&-highlights)
 
 [Chapter 1: Introduction to GenaiBots](https://github.com/YounitedCredit/younited-genaibots/wiki/Chapter-01:-Introduction-to-GenaiBots)
